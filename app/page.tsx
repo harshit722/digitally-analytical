@@ -77,13 +77,12 @@ const principles = [
 export default function Home() {
   const rootRef = useRef<HTMLElement>(null);
   const serviceVisualRef = useRef<HTMLDivElement>(null);
-  const casePanelRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const caseStageRef = useRef<HTMLDivElement>(null);
   const [activeService, setActiveService] = useState(0);
   const [selectedCase, setSelectedCase] = useState(0);
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const selected = cases[selectedCase];
 
   // All page-wide motion and ScrollTriggers live in one scoped GSAP context.
   useEffect(() => {
@@ -96,6 +95,7 @@ export default function Home() {
     const context = gsap.context(() => {
       const hero = root.querySelector<HTMLElement>(".hero-stage");
       const header = root.querySelector<HTMLElement>(".header");
+      const wordmarkTarget = root.querySelector<HTMLElement>(".wordmark-first-i");
       const scrollProgress = root.querySelector<HTMLElement>(".scroll-progress");
       const heroLines = gsap.utils.toArray<HTMLElement>("[data-hero-line]");
       const heroImage = root.querySelector<HTMLElement>("[data-hero-image]");
@@ -136,31 +136,36 @@ export default function Home() {
         delay: 0.45,
       });
 
-      if (hero && heroImage) {
-        gsap.fromTo(
-          heroImage,
-          { scale: 1.15 },
-          {
-            scale: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: hero,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.8,
-            },
-          },
-        );
-        gsap.to(heroImage, {
-          yPercent: -7,
-          ease: "none",
-          scrollTrigger: {
-            trigger: hero,
-            start: "top top",
-            end: "bottom top",
-            scrub: 1,
+      const heroFrame = root.querySelector<HTMLElement>(".hero-visual-frame");
+      if (hero && heroImage && heroFrame && wordmarkTarget) {
+        const heroChrome = heroFrame.querySelectorAll<HTMLElement>(".hero-status-pill, .hero-visual-coordinate, .hero-visual-index, .hero-image-shade");
+        const heroMotion = ScrollTrigger.create({
+          trigger: hero,
+          start: "top top",
+          end: "+=1150",
+          pin: true,
+          scrub: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const frameRect = hero.getBoundingClientRect();
+            const targetRect = wordmarkTarget.getBoundingClientRect();
+            const dotSize = Math.max(22, Math.min(34, targetRect.height * 0.72));
+            const targetLeft = targetRect.left + targetRect.width * 0.5 - dotSize * 0.5 - frameRect.left;
+            const targetTop = targetRect.top + targetRect.height * 0.5 - dotSize * 0.5 - frameRect.top;
+            const progress = self.progress;
+            gsap.set(heroFrame, {
+              left: targetLeft * progress,
+              top: targetTop * progress,
+              width: window.innerWidth * (1 - progress) + dotSize * progress,
+              height: window.innerHeight * (1 - progress) + dotSize * progress,
+              borderRadius: 28 * progress + "%",
+              scale: 1,
+            });
+            gsap.set(heroChrome, { autoAlpha: 1 - progress });
+            gsap.set(heroImage, { scale: 1 + 0.08 * progress, yPercent: -5 * progress });
           },
         });
+        cleanupFns.push(() => heroMotion.kill());
       }
 
       if (magnetic) {
@@ -362,16 +367,35 @@ export default function Home() {
     return () => context.revert();
   }, [activeService]);
 
-  // Case-study switch transitions and counter remounts are scoped to this panel.
+  // Projects advance as the user scrolls, rather than through clickable tabs.
   useEffect(() => {
-    const panel = casePanelRef.current;
-    if (!panel) return;
+    const stage = caseStageRef.current;
+    if (!stage) return;
+    const track = stage.querySelector<HTMLElement>(".case-scroll-track");
+    if (!track) return;
+    const updateActive = (self: ScrollTrigger) => {
+      const index = Math.min(cases.length - 1, Math.max(0, Math.round(self.progress * (cases.length - 1))));
+      setSelectedCase(index);
+    };
     const context = gsap.context(() => {
-      gsap.fromTo(panel, { autoAlpha: 0, y: 26, filter: "blur(5px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.62, ease: "power3.out" });
-      gsap.from(panel.querySelectorAll(".case-result"), { y: 18, autoAlpha: 0, duration: 0.55, stagger: 0.1, delay: 0.12, ease: "power3.out" });
-    }, panel);
+      const distance = () => Math.max(0, track.scrollWidth - stage.clientWidth);
+      const trigger = ScrollTrigger.create({
+        trigger: stage,
+        start: "top top+=92",
+        end: () => "+=" + Math.max(distance(), window.innerHeight * 1.35),
+        pin: true,
+        scrub: 1,
+        invalidateOnRefresh: true,
+        onUpdate: updateActive,
+      });
+      gsap.to(track, {
+        x: () => -distance(),
+        ease: "none",
+        scrollTrigger: trigger,
+      });
+    }, stage);
     return () => context.revert();
-  }, [selectedCase]);
+  }, []);
 
   // Editorial drawer: full-screen slide with staggered navigation links.
   useEffect(() => {
@@ -402,7 +426,7 @@ export default function Home() {
       <div className="scroll-progress" aria-hidden="true" />
       <header className="header">
         <a className="wordmark" href="#top" aria-label="Digitally Analytical home">
-          digitally<br/><i>analytical.</i>
+          digit<span className="wordmark-first-i">i</span>tally<br/><i>analytical.</i>
         </a>
         <span className="header-note"><b/> Independent creative & growth studio</span>
       </header>
@@ -410,7 +434,7 @@ export default function Home() {
       {drawerVisible && (
         <div className="menu-overlay" ref={drawerRef}>
           <div className="menu-top">
-            <a className="wordmark inverse" href="#top" onClick={closeDrawer}>digitally<br/><i>analytical.</i></a>
+            <a className="wordmark inverse" href="#top" onClick={closeDrawer}>digit<span className="wordmark-first-i">i</span>tally<br/><i>analytical.</i></a>
             <button className="drawer-close" onClick={closeDrawer} aria-label="Close navigation"><X size={21}/> Close</button>
           </div>
           <nav className="menu-nav-scroll" aria-label="Main navigation">
@@ -574,36 +598,31 @@ export default function Home() {
           <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Work that</span></span><span className="reveal-line"><span className="reveal-line-inner"><em>works harder.</em></span></span></h2>
           <p>A selection of outcomes from partnerships built on clear goals, considered creative and continuous optimisation.</p>
         </div>
-        <div className="case-tabs" role="tablist" aria-label="Selected case studies">
-          {cases.map((item, index) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selectedCase === index}
-              className={selectedCase === index ? "case-tab chosen" : "case-tab"}
-              onClick={() => setSelectedCase(index)}
-              key={item.client}
-            >
-              <small>0{index + 1}</small>{item.client}<ArrowUpRight size={15}/>
-            </button>
-          ))}
+        <div className="case-scroll-stage" ref={caseStageRef}>
+          <div className="case-scroll-track">
+            {cases.map((item, index) => (
+              <article className="case-card" role="group" aria-label={`Project ${index + 1} of ${cases.length}: ${item.client}`} key={item.client}>
+                <div className="case-image">
+                  <img src={item.image} alt={item.client+" case study"} />
+                  <div className="case-image-shade"/>
+                  <span>{item.type}</span><strong>{item.client}</strong>
+                </div>
+                <div className="case-copy">
+                  <div className="case-top"><span className="micro">Case study / 0{index + 1}</span><span className="micro">India</span></div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <div className="results">
+                    <div className="case-result"><strong><CounterNumber value={item.first.value} suffix={item.first.suffix}/></strong><span>{item.first.label}</span></div>
+                    <div className="case-result"><strong><CounterNumber value={item.second.value} suffix={item.second.suffix}/></strong><span>{item.second.label}</span></div>
+                  </div>
+                  <small className="disclaimer">Historical results supplied for the original agency website. Measurement periods and attribution methodologies may vary by engagement.</small>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-        <div className="case-card" role="tabpanel" ref={casePanelRef} key={selected.client}>
-          <div className="case-image">
-            <img src={selected.image} alt={selected.client+" case study"} />
-            <div className="case-image-shade"/>
-            <span>{selected.type}</span><strong>{selected.client}</strong>
-          </div>
-          <div className="case-copy">
-            <div className="case-top"><span className="micro">Case study / 0{selectedCase + 1}</span><span className="micro">India</span></div>
-            <h3>{selected.title}</h3>
-            <p>{selected.description}</p>
-            <div className="results">
-              <div className="case-result"><strong><CounterNumber key={selected.client+"-a"} value={selected.first.value} suffix={selected.first.suffix}/></strong><span>{selected.first.label}</span></div>
-              <div className="case-result"><strong><CounterNumber key={selected.client+"-b"} value={selected.second.value} suffix={selected.second.suffix}/></strong><span>{selected.second.label}</span></div>
-            </div>
-            <small className="disclaimer">Historical results supplied for the original agency website. Measurement periods and attribution methodologies may vary by engagement.</small>
-          </div>
+        <div className="case-scroll-indicator" aria-hidden="true">
+          {cases.map((item, index) => <span className={selectedCase === index ? "is-active" : ""} key={item.client}>{String(index + 1).padStart(2, "0")}</span>)}
         </div>
         <div className="work-foot"><span>More stories are being curated.</span><a href="mailto:contact@digitallyanalytical.in?subject=Show%20me%20more%20work" className="cta">Request the full portfolio <ArrowUpRight size={17}/></a></div>
       </section>
@@ -647,7 +666,7 @@ export default function Home() {
           <div><small>Based in</small><span>India · Working everywhere</span></div>
         </div>
         <footer>
-          <a className="wordmark inverse" href="#top">digitally<br/><i>analytical.</i></a>
+          <a className="wordmark inverse" href="#top">digit<span className="wordmark-first-i">i</span>tally<br/><i>analytical.</i></a>
           <span>© {new Date().getFullYear()} Digitally Analytical</span>
           <div><a href="#services">Services</a><a href="#work">Work</a><a href="mailto:contact@digitallyanalytical.in">Contact</a></div>
           <b>Make attention perform. ↗</b>
