@@ -634,3 +634,11 @@ footer{padding-bottom:80px}
 .hero-dot{position:fixed;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px #171817,0 0 18px #b58a5870;opacity:0;pointer-events:none;z-index:90;will-change:transform,opacity}
 .hero-visual-frame{will-change:transform,opacity,border-radius}
 .hero-title .hero-line{will-change:transform,opacity}
+
+
+/* Reference hero layout: editorial content anchored bottom-left. */
+.hero-copy{left:5.6vw!important;right:auto!important;bottom:6vh!important;width:min(78vw,1120px)!important;max-width:none!important;text-align:left!important;display:block!important}
+.hero-title{margin:0!important;max-width:1050px!important}
+.hero-description{margin:34px 0 0!important;max-width:700px!important}
+.hero-cta{margin-top:28px!important;display:inline-flex!important}
+@media(max-width:800px){.hero-copy{left:6vw!important;bottom:7vh!important;width:88vw!important}.hero-title{max-width:100%!important}.hero-description{margin-top:24px!important}}
