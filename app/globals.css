@@ -78,7 +78,7 @@
 @media(hover:hover) and (min-width:801px){.service-row:hover .service-preview{filter:saturate(.9)}}
 
 @media(min-width:801px){
- .approach{min-height:180vh}
+ .approach{min-height:0!important}
  .principles-viewport{position:sticky;top:22vh}
 }
 
@@ -685,4 +685,5 @@ footer{padding-bottom:80px}
 .case-card,.principle-card{backface-visibility:hidden}
 .approach-grid{margin-bottom:28px}
 .principles-stage{padding-top:4px}
+.work-heading,.approach-manifesto,.approach-grid{scroll-margin-top:86px}
 @media(max-width:800px){.header{height:52px!important;top:9px!important;padding:0 16px!important}.principles-stage{overflow:visible}.case-scroll-stage{overflow:hidden}}
