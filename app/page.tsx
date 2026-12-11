@@ -504,7 +504,7 @@ export default function Home() {
                 <div className="service-visual-bottom">
                   <span className="service-visual-badge">{services[activeService][1]}</span>
                   <strong>Strategy.<br/>Creative.<br/><em>Performance.</em></strong>
-                  <span className="service-kpi">Outcome-led growth system ↗</span>
+                  <span className="service-kpi"><b>10L+</b> Leads generated · agency-reported ↗</span>
                 </div>
               </div>
             </div>
