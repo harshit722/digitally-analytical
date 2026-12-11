@@ -74,6 +74,14 @@ const principles = [
   ["04", "Impact", "We measure ourselves by the sustainable growth we create."],
 ] as const;
 
+const industries = [
+  ["Education", "Build reach, trust and qualified demand around the decision that matters."],
+  ["Real estate", "Make complex offers clear, visible and easier to act on."],
+  ["E-commerce", "Connect creative, media and conversion into a growth loop."],
+  ["Travel & consumer", "Turn attention into conversations, bookings and repeat demand."],
+  ["B2B & technology", "Translate expertise into a brand people understand and remember."],
+] as const;
+
 export default function Home() {
   const rootRef = useRef<HTMLElement>(null);
   const serviceVisualRef = useRef<HTMLDivElement>(null);
@@ -573,6 +581,24 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section industries-section">
+        <div className="section-label"><span>03 — For which industries</span><span>Are we working?</span></div>
+        <div className="section-heading industries-heading">
+          <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Different markets.</span></span><span className="reveal-line"><span className="reveal-line-inner"><em>One clear metric.</em></span></span></h2>
+          <p>Every industry uses a different measure of progress. We identify the relevant one with you before we begin.</p>
+        </div>
+        <div className="industry-grid">
+          {industries.map(([name, description], index) => (
+            <article className="industry-card" key={name}>
+              <small>0{index + 1}</small>
+              <h3>{name}</h3>
+              <p>{description}</p>
+              <span>Define the signal <ArrowUpRight size={15}/></span>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="section comparison-section">
         <div className="section-label"><span>03 — Why Digitally Analytical</span><span>A creative approach, backed with numbers</span></div>
         <div className="comparison-heading">
@@ -624,6 +650,24 @@ export default function Home() {
           {cases.map((item, index) => <span className={selectedCase === index ? "is-active" : ""} key={item.client}>{String(index + 1).padStart(2, "0")}</span>)}
         </div>
         <div className="work-foot"><span>More stories are being curated.</span><a href="mailto:contact@digitallyanalytical.in?subject=Show%20me%20more%20work" className="cta">Request the full portfolio <ArrowUpRight size={17}/></a></div>
+      </section>
+
+      <section className="section change-section">
+        <div className="section-label"><span>05 — What’s changing</span><span>With us?</span></div>
+        <div className="section-heading change-heading">
+          <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Work that</span></span><span className="reveal-line"><span className="reveal-line-inner"><em>moves the number.</em></span></span></h2>
+          <p>Our work is judged by the shift it creates, not by how busy the activity looks.</p>
+        </div>
+        <div className="change-grid">
+          {cases.map((item, index) => (
+            <article className="change-card" key={item.client}>
+              <small>0{index + 1} / {item.client}</small>
+              <h3>{item.first.value}{item.first.suffix}</h3>
+              <p>{item.first.label}</p>
+              <span>{item.type}</span>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="section approach" id="approach">
