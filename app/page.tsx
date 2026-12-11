@@ -21,7 +21,12 @@ export default function Home() {
   const approachRef = useRef<HTMLElement>(null);
   const principlesRef = useRef<HTMLDivElement>(null);
   const approachImageRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });\n  const pageScroll = useScroll();\n  const pointerX = useMotionValue(0);\n  const pointerY = useMotionValue(0);\n  const heroPointerX = useSpring(pointerX, { stiffness: 70, damping: 22, mass: 0.7 });\n  const heroPointerY = useSpring(pointerY, { stiffness: 70, damping: 22, mass: 0.7 });
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const pageScroll = useScroll();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const heroPointerX = useSpring(pointerX, { stiffness: 70, damping: 22, mass: 0.7 });
+  const heroPointerY = useSpring(pointerY, { stiffness: 70, damping: 22, mass: 0.7 });
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 115]);
   const heroScale = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
   const { scrollYProgress: caseProgress } = useScroll({ target: caseRef, offset: ["start end", "end start"] });
@@ -29,7 +34,8 @@ export default function Home() {
   const { scrollYProgress: approachProgress } = useScroll({ target: approachRef, offset: ["start start", "end end"] });
   const principlesX = useTransform(approachProgress, [0, 1], ["0%", "-45%"]);
   const { scrollYProgress: approachImageProgress } = useScroll({ target: approachImageRef, offset: ["start end", "end start"] });
-  const approachImageScale = useTransform(approachImageProgress, [0, 1], [1.16, 1]);\n  const approachImageY = useTransform(approachImageProgress, [0, 1], [36, -36]);
+  const approachImageScale = useTransform(approachImageProgress, [0, 1], [1.16, 1]);
+  const approachImageY = useTransform(approachImageProgress, [0, 1], [36, -36]);
   const marqueeControls = useAnimationControls();
 
   useEffect(() => {
@@ -46,7 +52,8 @@ export default function Home() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return (<main onPointerMove={(event)=>{const rect=event.currentTarget.getBoundingClientRect();pointerX.set((event.clientX-rect.width/2)*0.018);pointerY.set((event.clientY-rect.height/2)*0.018);}} onPointerLeave={()=>{pointerX.set(0);pointerY.set(0);}}>\n<motion.div className="scroll-progress" style={{scaleX:pageScroll.scrollYProgress}} />
+  return (<main onPointerMove={(event)=>{const rect=event.currentTarget.getBoundingClientRect();pointerX.set((event.clientX-rect.width/2)*0.018);pointerY.set((event.clientY-rect.height/2)*0.018);}} onPointerLeave={()=>{pointerX.set(0);pointerY.set(0);}}>
+<motion.div className="scroll-progress" style={{scaleX:pageScroll.scrollYProgress}} />
 <header className={scrolled?"header is-scrolled":"header"}><a className="wordmark" href="#top">digitally<br/><i>analytical.</i></a><span className="header-note"><b/> Independent creative & growth studio</span><button className="menu-trigger" onClick={()=>setMenu(true)}><b/> Menu <Menu size={16}/></button></header>
 <AnimatePresence>{menu&&<motion.div className="menu-overlay" initial={{y:"-100%"}} animate={{y:0}} exit={{y:"-100%"}} transition={{duration:.62,ease:[.22,1,.36,1]}}><div className="menu-top"><a className="wordmark inverse" href="#top" onClick={()=>setMenu(false)}>digitally<br/><i>analytical.</i></a><button className="menu-trigger" onClick={()=>setMenu(false)}>Close <X/></button></div><motion.nav className="menu-nav-scroll" variants={navVariants} initial="closed" animate="open" exit="closed">{navLinks.map(([n,t,h])=><motion.a variants={navItemVariants} key={n} href={h} onClick={()=>setMenu(false)}><small>{n}</small><span>{t}</span><motion.span className="drawer-arrow" whileHover={{x:7,y:-5}}><ArrowUpRight/></motion.span></motion.a>)}</motion.nav><div className="menu-bottom">Make attention perform. <a href="mailto:contact@digitallyanalytical.in">contact@digitallyanalytical.in</a></div></motion.div>}</AnimatePresence>
 <section className="hero" id="top" ref={heroRef}><motion.div className="hero-photo" style={{x:heroPointerX,y:heroY,scale:heroScale,backgroundImage:"linear-gradient(90deg,#080908a8,#08090820 80%),linear-gradient(0deg,#080908b3,transparent 65%),url("+mediaAssets.hero+")"}}/><div className="hero-top"><span>Independent by nature. Analytical by design.</span><span>Kanpur · India · Everywhere</span></div><motion.div className="hero-orbit hero-orbit-a" style={{x:heroPointerX,y:heroPointerY}} animate={{rotate:360}} transition={{duration:38,repeat:Infinity,ease:"linear"}}><span/><i/></motion.div><motion.div className="hero-orbit hero-orbit-b" animate={{y:[0,-24,0],rotate:[0,8,0]}} transition={{duration:9,repeat:Infinity,ease:"easeInOut"}}><span/></motion.div><motion.div className="hero-coordinate" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.15,duration:1}}>DA / 01<br/>STRATEGY × CREATIVE × SIGNAL</motion.div><div className="hero-content"><motion.p className="eyebrow" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.42,duration:.6}}><b/> Creative meets measurable</motion.p><h1 className="hero-title"><span className="title-mask"><motion.span initial={{y:"110%"}} animate={{y:0}} transition={{duration:.9,ease:[.22,1,.36,1]}}>Make</motion.span></span><span className="title-mask"><motion.span initial={{y:"110%"}} animate={{y:0}} transition={{duration:.9,delay:.12,ease:[.22,1,.36,1]}}>attention <em>perform.</em></motion.span></span></h1><div className="hero-bottom"><motion.p initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.55,duration:.6}}>We build brands, demand and digital experiences for businesses ready to move forward. Thoughtful creative. Clear strategy. Outcomes you can measure.</motion.p><MagneticLink href="#contact" className="cta light hero-cta" delay={.67}><b/> Book a discovery call <ArrowUpRight/></MagneticLink></div></div><div className="hero-index"><span>01 / 05</span><span>Scroll to explore ↓</span></div></section>
