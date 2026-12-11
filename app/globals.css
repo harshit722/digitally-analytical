@@ -81,3 +81,7 @@
  .approach{min-height:180vh}
  .principles-viewport{position:sticky;top:22vh}
 }
+\n
+.headline-mask{display:block}
+.headline-mask>span{display:block;overflow:hidden;padding:0 .04em .09em 0;margin-bottom:-.08em}
+.headline-mask>span>span{display:block;will-change:transform}
