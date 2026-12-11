@@ -51,10 +51,10 @@ const cases = [
 const logos = ["SRM", "BuildStreet", "Karvaan", "On The Moon", "Comfonomics", "Amity", "LPU", "Sathyabama"];
 const navLinks = [
   ["01", "Home", "#top"],
-  ["02", "Services", "#services"],
-  ["03", "Blogs", "/blogs"],
-  ["04", "Portfolio", "#work"],
-  ["05", "About", "#about"],
+  ["02", "About", "/about"],
+  ["03", "Services", "/services"],
+  ["04", "Portfolio", "/portfolio"],
+  ["05", "Blogs", "/blogs"],
 ] as const;
 
 const manifesto = "We are here to revolutionize the world of marketing.".split(" ");
