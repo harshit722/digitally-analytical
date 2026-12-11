@@ -520,3 +520,15 @@ footer{padding-bottom:80px}
  .inner-project-result b{margin-top:25px}
  .inner-footer{align-items:flex-start;flex-direction:column;gap:13px;padding:25px 6vw}
 }
+
+.case-scroll-track .case-result strong,
+.case-scroll-track .case-result strong span{
+  display:block;
+  color:#181817!important;
+  font-family:"Instrument Serif",serif;
+  font-variant-numeric:tabular-nums;
+  line-height:.9;
+  letter-spacing:-.04em;
+  text-shadow:none;
+}
+.case-scroll-track .case-result strong span{min-width:4ch;white-space:nowrap}
