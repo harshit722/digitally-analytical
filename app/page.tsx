@@ -379,7 +379,7 @@ export default function Home() {
           ease: "none",
           scrollTrigger: {
             trigger: stage,
-            start: "top top+=88",
+            start: "top top+=136",
             end: endDistance,
             pin: true,
             scrub: 1,
@@ -395,7 +395,7 @@ export default function Home() {
             ease: "none",
             scrollTrigger: {
               trigger: stage,
-              start: "top top+=88",
+              start: "top top+=136",
               end: endDistance,
               scrub: 1,
               invalidateOnRefresh: true,
@@ -472,7 +472,7 @@ export default function Home() {
         ease: "none",
         scrollTrigger: {
           trigger: stage,
-          start: "top top+=92",
+          start: "top top+=136",
           end: () => "+=" + Math.max(distance(), window.innerHeight * 1.35),
           pin: true,
           scrub: 1,
