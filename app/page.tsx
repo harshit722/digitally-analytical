@@ -145,7 +145,7 @@ export default function Home() {
       });
 
       const heroFrame = root.querySelector<HTMLElement>(".hero-visual-frame");
-      if (hero && heroImage && heroFrame) {
+      if (hero && heroFrame) {
         const heroChrome = heroFrame.querySelectorAll<HTMLElement>(".hero-status-pill, .hero-visual-coordinate, .hero-visual-index, .hero-image-shade");
         gsap.to(heroFrame, {
           autoAlpha: 0,
@@ -197,6 +197,28 @@ export default function Home() {
             },
           });
         }
+
+        // Keep the reference transition deterministic even while images/fonts refresh layout.
+        const syncHeroExit = () => {
+          const progress = Math.min(1, Math.max(0, window.scrollY / 560));
+          gsap.set(heroFrame, {
+            autoAlpha: 1 - progress,
+            scale: 1 + progress * 0.08,
+            yPercent: progress * -4,
+          });
+          gsap.set(heroLines, { autoAlpha: 1 - progress, yPercent: progress * -18 });
+          if (floatingMenu) {
+            gsap.set(floatingMenu, {
+              width: 116 - progress * 58,
+              height: 50 - progress *  -8,
+              padding: progress ? 0 : "0 26px",
+              borderRadius: progress > 0.98 ? "50%" : "999px",
+            });
+          }
+        };
+        syncHeroExit();
+        window.addEventListener("scroll", syncHeroExit, { passive: true });
+        cleanupFns.push(() => window.removeEventListener("scroll", syncHeroExit));
       }
 
       if (magnetic) {
