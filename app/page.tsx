@@ -241,30 +241,31 @@ export default function Home() {
       }
 
       if (manifestoBlock && manifestoWords.length) {
-        gsap.fromTo(
-          manifestoWords,
-          {
-            opacity: 0.12,
-            color: "#55554f",
-            y: 18,
-            clipPath: "inset(0 100% 0 0)",
-          },
-          {
-            opacity: 1,
-            color: "#f3efe7",
-            y: 0,
-            clipPath: "inset(0 0% 0 0)",
-            stagger: 0.13,
-            ease: "none",
-            scrollTrigger: {
-              trigger: manifestoBlock,
-              start: "top 78%",
-              end: "bottom 28%",
-              scrub: 0.65,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
+        const syncManifesto = () => {
+          const rect = manifestoBlock.getBoundingClientRect();
+          const travel = Math.max(1, rect.height + window.innerHeight * 0.3);
+          const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.86 - rect.top) / travel));
+          const dark = { r: 82, g: 82, b: 76 };
+          const light = { r: 243, g: 239, b: 231 };
+          manifestoWords.forEach((word, index) => {
+            const start = index / manifestoWords.length * 0.82;
+            const wordProgress = Math.min(1, Math.max(0, (progress - start) / 0.22));
+            const color = {
+              r: Math.round(dark.r + (light.r - dark.r) * wordProgress),
+              g: Math.round(dark.g + (light.g - dark.g) * wordProgress),
+              b: Math.round(dark.b + (light.b - dark.b) * wordProgress),
+            };
+            gsap.set(word, {
+              opacity: 0.12 + wordProgress * 0.88,
+              color: "rgb(" + color.r + ", " + color.g + ", " + color.b + ")",
+              y: 18 * (1 - wordProgress),
+              clipPath: "inset(0 " + ((1 - wordProgress) * 100) + "% 0 0)",
+            });
+          });
+        };
+        syncManifesto();
+        window.addEventListener("scroll", syncManifesto, { passive: true });
+        cleanupFns.push(() => window.removeEventListener("scroll", syncManifesto));
       }
 
       gsap.utils.toArray<HTMLElement>("[data-reveal-lines]").forEach((block) => {
