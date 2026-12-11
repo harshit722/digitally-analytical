@@ -241,17 +241,30 @@ export default function Home() {
       }
 
       if (manifestoBlock && manifestoWords.length) {
-        gsap.to(manifestoWords, {
-          opacity: 1,
-          stagger: 0.05,
-          ease: "none",
-          scrollTrigger: {
-            trigger: manifestoBlock,
-            start: "top 75%",
-            end: "bottom 35%",
-            scrub: 0.6,
+        gsap.fromTo(
+          manifestoWords,
+          {
+            opacity: 0.12,
+            color: "#55554f",
+            y: 18,
+            clipPath: "inset(0 100% 0 0)",
           },
-        });
+          {
+            opacity: 1,
+            color: "#f3efe7",
+            y: 0,
+            clipPath: "inset(0 0% 0 0)",
+            stagger: 0.13,
+            ease: "none",
+            scrollTrigger: {
+              trigger: manifestoBlock,
+              start: "top 78%",
+              end: "bottom 28%",
+              scrub: 0.65,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
       }
 
       gsap.utils.toArray<HTMLElement>("[data-reveal-lines]").forEach((block) => {
