@@ -676,3 +676,13 @@ footer{padding-bottom:80px}
 .partner-preview{position:absolute;z-index:12;left:18px;bottom:calc(100% + 12px);width:360px;height:220px;border:1px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--paper);box-shadow:0 18px 45px #0003;pointer-events:none}
 .partner-preview iframe{width:100%;height:100%;border:0;background:white}
 @media(max-width:800px){.partner-preview{display:none}}
+
+/* Final audit fixes: keep fixed chrome compact and prevent pinned stories from visually colliding. */
+.header{height:56px!important;top:12px!important;padding:0 20px!important;background:rgba(20,20,19,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:#ffffff28!important}
+.hero-video{width:100%;height:100%;display:block;object-fit:cover;filter:saturate(.78) contrast(1.04);will-change:transform}
+.case-scroll-stage,.principles-stage{isolation:isolate;overflow:hidden}
+.case-scroll-track,.principles-track{backface-visibility:hidden;transform-style:preserve-3d}
+.case-card,.principle-card{backface-visibility:hidden}
+.approach-grid{margin-bottom:28px}
+.principles-stage{padding-top:4px}
+@media(max-width:800px){.header{height:52px!important;top:9px!important;padding:0 16px!important}.principles-stage{overflow:visible}.case-scroll-stage{overflow:hidden}}
