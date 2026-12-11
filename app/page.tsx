@@ -636,7 +636,7 @@ export default function Home() {
       </section>
 
       <section className="section contact" id="contact">
-        <div className="section-label"><span>05 — Start a conversation</span><span>Good things start with a hello</span></div>
+        <div className="section-label"><span>06 — Start a conversation</span><span>Good things start with a hello</span></div>
         <div className="contact-main">
           <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Have a good</span></span><span className="reveal-line"><span className="reveal-line-inner"><em>problem?</em></span></span></h2>
           <div><p>Tell us where you want to go. We’ll bring the questions, perspective and a plan for what comes next.</p><a href="mailto:contact@digitallyanalytical.in" className="contact-link">Let’s talk <ArrowUpRight size={20}/></a></div>
