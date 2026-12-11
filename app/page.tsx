@@ -90,6 +90,9 @@ export default function Home() {
     const root = rootRef.current;
     if (!root) return;
 
+    const cleanupFns: Array<() => void> = [];
+    let mediaMatch: ReturnType<typeof gsap.matchMedia> | null = null;
+    let alive = true;
     const context = gsap.context(() => {
       const hero = root.querySelector<HTMLElement>(".hero-stage");
       const heroLines = gsap.utils.toArray<HTMLElement>("[data-hero-line]");
@@ -149,16 +152,19 @@ export default function Home() {
       }
 
       if (magnetic) {
+        const xTo = gsap.quickTo(magnetic, "x", { duration: 0.38, ease: "power3.out" });
+        const yTo = gsap.quickTo(magnetic, "y", { duration: 0.38, ease: "power3.out" });
         const move = (event: PointerEvent) => {
           const bounds = magnetic.getBoundingClientRect();
           const x = (event.clientX - bounds.left - bounds.width / 2) * 0.14;
           const y = (event.clientY - bounds.top - bounds.height / 2) * 0.18;
-          gsap.to(magnetic, { x, y, duration: 0.35, ease: "power3.out" });
+          xTo(x);
+          yTo(y);
         };
-        const reset = () => gsap.to(magnetic, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.35)" });
+        const reset = () => { xTo(0); yTo(0); };
         magnetic.addEventListener("pointermove", move);
         magnetic.addEventListener("pointerleave", reset);
-        context.add(() => {
+        cleanupFns.push(() => {
           magnetic.removeEventListener("pointermove", move);
           magnetic.removeEventListener("pointerleave", reset);
         });
@@ -221,27 +227,13 @@ export default function Home() {
         );
       });
 
-      comparisonRows.forEach((row) => {
-        const highlight = row.querySelector<HTMLElement>(".comparison-highlight");
-        if (!highlight) return;
-        gsap.set(highlight, { xPercent: -100 });
-        const enter = () => gsap.to(highlight, { xPercent: 0, duration: 0.5, ease: "power3.out" });
-        const leave = () => gsap.to(highlight, { xPercent: 100, duration: 0.42, ease: "power2.inOut" });
-        row.addEventListener("pointerenter", enter);
-        row.addEventListener("pointerleave", leave);
-        context.add(() => {
-          row.removeEventListener("pointerenter", enter);
-          row.removeEventListener("pointerleave", leave);
-        });
-      });
-
       if (marquee) {
         const ticker = gsap.to(marquee, { xPercent: -50, duration: 30, ease: "none", repeat: -1 });
         const pause = () => ticker.pause();
         const play = () => ticker.play();
         marquee.addEventListener("pointerenter", pause);
         marquee.addEventListener("pointerleave", play);
-        context.add(() => {
+        cleanupFns.push(() => {
           marquee.removeEventListener("pointerenter", pause);
           marquee.removeEventListener("pointerleave", play);
         });
@@ -266,6 +258,7 @@ export default function Home() {
 
       // Desktop: pin the principles stage and translate its card track.
       const mm = gsap.matchMedia();
+      mediaMatch = mm;
       mm.add("(min-width: 1024px)", () => {
         const stage = root.querySelector<HTMLElement>(".principles-stage");
         const viewport = root.querySelector<HTMLElement>(".principles-viewport");
@@ -321,21 +314,25 @@ export default function Home() {
 
       // Recalculate trigger geometry as editorial images and fonts finish loading.
       const images = Array.from(root.querySelectorAll("img"));
-      const refresh = () => ScrollTrigger.refresh();
+      const refresh = () => { if (alive) ScrollTrigger.refresh(); };
       images.forEach((image) => image.addEventListener("load", refresh));
       const fontsReady = document.fonts?.ready;
       fontsReady?.then(refresh);
       requestAnimationFrame(refresh);
       window.addEventListener("load", refresh, { once: true });
 
-      context.add(() => {
+      cleanupFns.push(() => {
         images.forEach((image) => image.removeEventListener("load", refresh));
         window.removeEventListener("load", refresh);
-        mm.revert();
       });
     }, root);
 
-    return () => context.revert();
+    return () => {
+      alive = false;
+      cleanupFns.forEach((cleanup) => cleanup());
+      mediaMatch?.revert();
+      context.revert();
+    };
   }, []);
 
   // Crossfade the pinned service image when a row becomes active.
