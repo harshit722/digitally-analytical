@@ -361,33 +361,13 @@ export default function Home() {
         );
       }
 
-      // Desktop: pin the principles stage and translate its card track.
+      // Reveal the principles in normal document flow so they never overlap projects.
       const mm = gsap.matchMedia();
       mediaMatch = mm;
       mm.add("(min-width: 1024px)", () => {
         const stage = root.querySelector<HTMLElement>(".principles-stage");
-        const viewport = root.querySelector<HTMLElement>(".principles-viewport");
-        const track = root.querySelector<HTMLElement>(".principles-track");
-        const progress = root.querySelector<HTMLElement>(".principles-progress-fill");
         const cards = gsap.utils.toArray<HTMLElement>(".principle-card");
-        if (!stage || !viewport || !track || !progress) return;
-
-        const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-        const endDistance = () => "+=" + Math.max(distance(), window.innerHeight * 0.7);
-
-        gsap.to(track, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: stage,
-            start: "top top+=136",
-            end: endDistance,
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
-          },
-        });
+        if (!stage) return;
         gsap.set(cards, { autoAlpha: 1, y: 0, scale: 1 });
         gsap.from(cards, {
           y: 42,
@@ -397,26 +377,11 @@ export default function Home() {
           ease: "power3.out",
           scrollTrigger: {
             trigger: stage,
-            start: "top top+=136",
+            start: "top 82%",
             toggleActions: "play none none reverse",
             invalidateOnRefresh: true,
           },
         });
-        gsap.fromTo(
-          progress,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: stage,
-              start: "top top+=136",
-              end: endDistance,
-              scrub: 1,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
       });
 
       mm.add("(max-width: 1023px)", () => {
