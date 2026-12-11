@@ -560,7 +560,19 @@ export default function Home() {
         </div>
         <div className="hero-visual">
           <div className="hero-visual-frame">
-            <img src={mediaAssets.hero} alt="Contemporary creative studio workspace" data-hero-image/>
+            <video
+              className="hero-video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={mediaAssets.hero}
+              aria-label="Digitally Analytical hero film"
+              data-hero-image
+            >
+              <source src="/hero-video.mp4" type="video/mp4" />
+            </video>
             <div className="hero-image-shade"/>
             <div className="hero-visual-coordinate">DA / 01<br/>STRATEGY × CREATIVE × SIGNAL</div>
             <div className="hero-status-pill"><b/> Accepting Q1/Q2 Growth Partners</div>
