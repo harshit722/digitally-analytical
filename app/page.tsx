@@ -145,80 +145,48 @@ export default function Home() {
       });
 
       const heroFrame = root.querySelector<HTMLElement>(".hero-visual-frame");
+      const heroDot = root.querySelector<HTMLElement>("[data-hero-dot]");
+      const logoI = root.querySelector<HTMLElement>(".wordmark-first-i");
       if (hero && heroFrame) {
-        const heroChrome = heroFrame.querySelectorAll<HTMLElement>(".hero-status-pill, .hero-visual-coordinate, .hero-visual-index, .hero-image-shade");
-        gsap.to(heroFrame, {
-          autoAlpha: 0,
-          scale: 1.08,
-          yPercent: -4,
-          ease: "none",
-          scrollTrigger: {
-            trigger: hero,
-            start: "top top",
-            end: "+=560",
-            scrub: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-        gsap.to(heroLines, {
-          yPercent: -18,
-          autoAlpha: 0,
-          ease: "none",
-          stagger: 0.04,
-          scrollTrigger: {
-            trigger: hero,
-            start: "top top",
-            end: "+=560",
-            scrub: 1,
-          },
-        });
-        gsap.to(heroChrome, {
-          autoAlpha: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: hero,
-            start: "top top",
-            end: "+=360",
-            scrub: 1,
-          },
-        });
-        if (floatingMenu) {
-          gsap.to(floatingMenu, {
-            width: 58,
-            height: 58,
-            padding: 0,
-            borderRadius: "50%",
-            ease: "none",
-            scrollTrigger: {
-              trigger: hero,
-              start: "top top",
-              end: "+=360",
-              scrub: 1,
-            },
-          });
-        }
-
-        // Keep the reference transition deterministic even while images/fonts refresh layout.
         const syncHeroExit = () => {
           const progress = Math.min(1, Math.max(0, window.scrollY / 560));
+          const dotStart = 0.55;
+          const dotProgress = Math.min(1, Math.max(0, (progress - dotStart) / (1 - dotStart)));
+          const frameScale = 1 - progress * 0.96;
           gsap.set(heroFrame, {
-            autoAlpha: 1 - progress,
-            scale: 1 + progress * 0.08,
-            yPercent: progress * -4,
+            autoAlpha: 1 - Math.max(0, progress - 0.92) * 12.5,
+            scale: frameScale,
+            borderRadius: progress > 0.72 ? "50%" : "0%",
+            transformOrigin: "50% 50%",
           });
-          gsap.set(heroLines, { autoAlpha: 1 - progress, yPercent: progress * -18 });
-          if (floatingMenu) {
-            gsap.set(floatingMenu, {
-              width: 116 - progress * 58,
-              height: 50 - progress *  -8,
-              padding: progress ? 0 : "0 26px",
-              borderRadius: progress > 0.98 ? "50%" : "999px",
+          gsap.set(heroLines, {
+            autoAlpha: 1 - progress,
+            yPercent: progress * -24,
+          });
+          if (heroDot) {
+            const logoRect = logoI?.getBoundingClientRect();
+            const startX = window.innerWidth * 0.68;
+            const startY = window.innerHeight * 0.58;
+            const targetX = logoRect ? logoRect.left + logoRect.width / 2 : 160;
+            const targetY = logoRect ? logoRect.top + logoRect.height * 0.18 : 34;
+            gsap.set(heroDot, {
+              position: "fixed",
+              left: 0,
+              top: 0,
+              x: startX + (targetX - startX) * dotProgress,
+              y: startY + (targetY - startY) * dotProgress,
+              scale: 0.5 + dotProgress * 0.5,
+              autoAlpha: dotProgress,
             });
           }
         };
         syncHeroExit();
         window.addEventListener("scroll", syncHeroExit, { passive: true });
-        cleanupFns.push(() => window.removeEventListener("scroll", syncHeroExit));
+        window.addEventListener("resize", syncHeroExit);
+        cleanupFns.push(() => {
+          window.removeEventListener("scroll", syncHeroExit);
+          window.removeEventListener("resize", syncHeroExit);
+        });
       }
 
       if (magnetic) {
@@ -539,6 +507,7 @@ export default function Home() {
         <div className="hero-visual">
           <div className="hero-visual-frame">
             <img src={mediaAssets.hero} alt="Contemporary creative studio workspace" data-hero-image/>
+            <span className="hero-dot" data-hero-dot aria-hidden="true"/>
             <div className="hero-image-shade"/>
             <div className="hero-visual-coordinate">DA / 01<br/>STRATEGY × CREATIVE × SIGNAL</div>
             <div className="hero-status-pill"><b/> Accepting Q1/Q2 Growth Partners</div>
