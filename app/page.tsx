@@ -369,6 +369,7 @@ export default function Home() {
         const viewport = root.querySelector<HTMLElement>(".principles-viewport");
         const track = root.querySelector<HTMLElement>(".principles-track");
         const progress = root.querySelector<HTMLElement>(".principles-progress-fill");
+        const cards = gsap.utils.toArray<HTMLElement>(".principle-card");
         if (!stage || !viewport || !track || !progress) return;
 
         const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
@@ -385,6 +386,20 @@ export default function Home() {
             scrub: 1,
             invalidateOnRefresh: true,
             anticipatePin: 1,
+          },
+        });
+        gsap.from(cards, {
+          autoAlpha: 0,
+          y: 42,
+          scale: 0.97,
+          stagger: 0.12,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: stage,
+            start: "top top+=136",
+            end: "+=220",
+            scrub: 0.8,
+            invalidateOnRefresh: true,
           },
         });
         gsap.fromTo(
