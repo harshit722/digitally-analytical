@@ -595,3 +595,7 @@ footer{padding-bottom:80px}
  .floating-menu{right:6vw!important}
  .hero-title{font-size:clamp(68px,17vw,128px)!important}
 }
+
+
+/* Prevent the hero copy from stretching underneath the fixed header. */
+.hero-copy{top:auto!important;height:auto!important;min-height:0!important}
