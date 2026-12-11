@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import {
   animate,
@@ -8,6 +8,7 @@ import {
   useInView,
   useMotionValue,
   useSpring,
+  useTransform,
   type HTMLMotionProps,
 } from "framer-motion";
 
@@ -72,68 +73,26 @@ type AnimatedCounterProps = {
 export function AnimatedCounter({ value, suffix = "", decimals = 0 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.65 });
-
-  return (
-    <motion.span
-      ref={ref}
-      initial={{ opacity: 0 }}
-      animate={inView ? { opacity: 1 } : { opacity: 0 }}
-      transition={{ duration: 0.25 }}
-    >
-      <CounterValue value={value} suffix={suffix} decimals={decimals} active={inView} />
-    </motion.span>
-  );
-}
-
-function CounterValue({
-  value,
-  suffix,
-  decimals,
-  active,
-}: AnimatedCounterProps & { active: boolean }) {
-  const ref = useRef<HTMLSpanElement>(null);
-
-  // The span is intentionally animated from a motion value so the displayed count
-  // updates without changing the surrounding layout.
   const count = useMotionValue(0);
   const spring = useSpring(count, { stiffness: 70, damping: 24, mass: 0.8 });
+  const formatted = useTransform(spring, (latest) =>
+    latest.toLocaleString("en-IN", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    }),
+  );
 
-  ReactCounterEffect(spring, value, active);
+  useEffect(() => {
+    if (inView) {
+      animate(count, value, { duration: 1.65, ease: [0.16, 1, 0.3, 1] });
+    }
+  }, [count, inView, value]);
 
   return (
-    <motion.span ref={ref}>
-      {useFormattedCounter(spring, decimals)}{suffix}
+    <motion.span ref={ref} initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: 0.25 }}>
+      <motion.span>{formatted}</motion.span>{suffix}
     </motion.span>
   );
-}
-
-function ReactCounterEffect(
-  spring: ReturnType<typeof useSpring>,
-  value: number,
-  active: boolean,
-) {
-  // useSpring is a MotionValue; animate it only after the counter enters the viewport.
-  const started = useRef(false);
-  if (active && !started.current) {
-    started.current = true;
-    animate(spring, value, { duration: 1.65, ease: [0.16, 1, 0.3, 1] });
-  }
-}
-
-function useFormattedCounter(
-  spring: ReturnType<typeof useSpring>,
-  decimals: number,
-) {
-  const formatted = useMotionValue("0");
-  spring.on("change", (latest) => {
-    formatted.set(
-      latest.toLocaleString("en-IN", {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals,
-      }),
-    );
-  });
-  return formatted;
 }
 
 type MagneticLinkProps = {
