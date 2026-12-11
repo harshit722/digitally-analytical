@@ -388,24 +388,20 @@ export default function Home() {
             anticipatePin: 1,
           },
         });
-        gsap.fromTo(
-          cards,
-          { autoAlpha: 0, y: 42, scale: 0.97 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.72,
-            stagger: 0.14,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: stage,
-              start: "top top+=136",
-              toggleActions: "play none none reverse",
-              invalidateOnRefresh: true,
-            },
+        gsap.set(cards, { autoAlpha: 1, y: 0, scale: 1 });
+        gsap.from(cards, {
+          y: 42,
+          scale: 0.97,
+          duration: 0.72,
+          stagger: 0.14,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: stage,
+            start: "top top+=136",
+            toggleActions: "play none none reverse",
+            invalidateOnRefresh: true,
           },
-        );
+        });
         gsap.fromTo(
           progress,
           { scaleX: 0 },
