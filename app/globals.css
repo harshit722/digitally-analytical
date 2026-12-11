@@ -412,3 +412,11 @@ footer{padding-bottom:80px}
 @media(prefers-reduced-motion:reduce){
  .floating-menu,.metric,.service-row,.drawer-link svg{transition:none!important}
 }
+
+
+/* Comparison row highlight is a CSS transition, while its hairlines are GSAP-driven. */
+.comparison-highlight{z-index:0;transform:translateX(-100%);transition:transform .58s cubic-bezier(.22,1,.36,1)}
+.comparison-row>*:not(.comparison-highlight){position:relative;z-index:1}
+.comparison-row:hover .comparison-highlight{transform:translateX(100%)}
+.comparison-row{cursor:default}
+.hero-image-shade{position:absolute;inset:0;background:linear-gradient(180deg,#10100f10 10%,transparent 35%,#10100f78 100%);pointer-events:none}
