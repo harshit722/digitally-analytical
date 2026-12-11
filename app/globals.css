@@ -420,3 +420,38 @@ footer{padding-bottom:80px}
 .comparison-row:hover .comparison-highlight{transform:translateX(100%)}
 .comparison-row{cursor:default}
 .hero-image-shade{position:absolute;inset:0;background:linear-gradient(180deg,#10100f10 10%,transparent 35%,#10100f78 100%);pointer-events:none}
+
+
+/* Scroll-led hero image transformation */
+.hero-stage{position:relative;overflow:hidden;isolation:isolate}
+.hero-visual{position:absolute!important;inset:0;z-index:0;width:100%!important;height:100%!important;pointer-events:none}
+.hero-visual-frame{position:absolute!important;inset:0 auto auto 0;width:100%;height:100%;border-radius:0!important;overflow:hidden;will-change:left,top,width,height,border-radius;transform-origin:top left;z-index:0}
+.hero-visual-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-visual-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10100fdd 0%,#10100f8c 48%,#10100f2b 100%),linear-gradient(0deg,#10100fb8 0%,transparent 55%);pointer-events:none}
+.hero-copy{position:relative;z-index:3}
+.hero-visual-coordinate,.hero-status-pill,.hero-visual-index{z-index:4}
+.wordmark-first-i{display:inline-block}
+@media(max-width:800px){
+  .hero-visual{position:absolute!important}
+  .hero-visual-frame{border-radius:0!important}
+}
+
+/* Projects are a pinned horizontal scroll story, not a tabbed card switcher */
+.case-scroll-stage{width:100%;overflow:hidden;position:relative;min-height:500px}
+.case-scroll-track{display:flex;gap:24px;width:max-content;will-change:transform}
+.case-scroll-track .case-card{flex:0 0 calc(100vw - 11.2vw);width:calc(100vw - 11.2vw);max-width:none}
+.case-scroll-indicator{display:flex;gap:10px;align-items:center;margin-top:18px;color:var(--muted);font-size:9px;letter-spacing:.14em}
+.case-scroll-indicator span{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;transition:background .25s,color .25s,border-color .25s}
+.case-scroll-indicator span.is-active{background:var(--ink);border-color:var(--ink);color:white}
+.case-scroll-track .results{position:relative;z-index:3;min-height:118px}
+.case-scroll-track .results strong{display:block;color:var(--ink);font-size:clamp(36px,4.2vw,62px);font-weight:500;line-height:.92;letter-spacing:-.07em;white-space:nowrap}
+.case-scroll-track .results span{display:block;color:#62615b;font-size:11px;line-height:1.35}
+.case-scroll-track .case-copy{background:#fff}
+@media(max-width:800px){
+  .case-scroll-stage{min-height:0}
+  .case-scroll-track{gap:14px}
+  .case-scroll-track .case-card{flex-basis:calc(100vw - 12vw);width:calc(100vw - 12vw)}
+  .case-scroll-track .results{min-height:110px}
+  .case-scroll-track .results strong{font-size:34px}
+  .case-scroll-indicator{margin-top:14px}
+}
