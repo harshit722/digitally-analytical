@@ -3,8 +3,8 @@ import "./globals.css";
 import SmoothScroll from "./smooth-scroll";
 
 export const metadata: Metadata = {
-  title: "Digitally Analytical — Make attention perform.",
-  description: "Independent creative and performance agency. We build brands, demand and digital experiences that move business forward.",
+  title: "Digitally Analytical — We inspire. Engage. Impact.",
+  description: "Digitally Analytical combines human emotion, AI intelligence, advertising, media, PR and strategy to help brands inspire, engage and impact.",
   metadataBase: new URL("https://www.digitallyanalytical.in"),
   openGraph: { title: "Digitally Analytical", description: "We make attention perform.", type: "website" }
 };
