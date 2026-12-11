@@ -51,16 +51,54 @@ const cases = [
 const logos = ["SRM", "BuildStreet", "Karvaan", "On The Moon", "Comfonomics", "Amity", "LPU", "Sathyabama"];
 
 const partnerCategories = [
-  ["Education consultants / universities", ["Globegread", "College Chalo", "University Enquiry", "AIA Design & Innovation Academy", "SRM"]],
-  ["Media agencies", ["Visivo", "The Perfectionist", "Hashtag Orange"]],
-  ["Fashion & clothing", ["Struct", "Msafiri"]],
-  ["Real estate & B2B engineering", ["Sheetal Infrastructure", "BuildStreet", "Comfonomics"]],
-  ["F&B", ["Imperfecto", "Mysore Cafe", "By A Diabetic Chef"]],
-  ["Manufacturing B2B", ["G-Lender", "FMLS", "Essar International"]],
-  ["Software B2B", ["AIgent"]],
-  ["App & ecommerce", ["On The Moon", "FreshMeat", "Anupama"]],
-  ["Travel, hospitality & entertainment", ["Karvaan", "Udbhav", "Appurva Gupta"]],
-  ["Health, wellness & hospitals", ["Aum Netralaya", "Elite Wellbeing", "Ulia", "Dharmadhikari Ayurveda", "Leela Hospital"]],
+  { name: "Education", partners: [
+    { name: "GlobeGrad", href: null },
+    { name: "CollegeChalo", href: "https://www.collegechalo.com/" },
+    { name: "University Enquiry", href: "https://universityenquiry.com/" },
+    { name: "IMS DIA Design & Innovation Academy", href: "https://www.imsdia.in/" },
+  ]},
+  { name: "Media Agencies", partners: [
+    { name: "Hashtag Orange", href: "https://www.hashtagorange.in/" },
+    { name: "The Perfectionist", href: "https://www.theperfectionist.in/" },
+    { name: "Visivo", href: "https://www.visivo.in/" },
+  ]},
+  { name: "Fashion & Clothing", partners: [
+    { name: "Struct", href: "https://structshop.com/" },
+    { name: "Msafiri", href: null },
+  ]},
+  { name: "Real Estate / B2B", partners: [
+    { name: "Comfonomics", href: "https://www.comfonomics.com/" },
+    { name: "BuildStreet", href: null },
+    { name: "Sheetal Infrastructure", href: "https://sheetalinfra.com/" },
+  ]},
+  { name: "F&B", partners: [
+    { name: "Imperfecto", href: null },
+    { name: "Mysore Cafe", href: null },
+    { name: "A Diabetic Chef", href: null },
+  ]},
+  { name: "Manufacturing", partners: [
+    { name: "RNS", href: "https://www.rnssafety.com/" },
+    { name: "G-Lender", href: "https://www.hydraulicsbharat.com/" },
+    { name: "Essar International", href: "https://essarinternational.com/" },
+  ]},
+  { name: "Software", partners: [
+    { name: "AIgent Data", href: "https://www.aigentdata.com/" },
+  ]},
+  { name: "App & Ecommerce", partners: [
+    { name: "On The Moon", href: null },
+    { name: "The Anupama Closet", href: "http://theanupamacloset.com/" },
+    { name: "Freshhaat", href: null },
+  ]},
+  { name: "Travel / Hospitality", partners: [
+    { name: "Karvaan Experiences", href: "https://www.karvaannexperiences.com/" },
+    { name: "Appurv Gupta", href: null },
+  ]},
+  { name: "Health & Wellness", partners: [
+    { name: "Aum Netraaya", href: null },
+    { name: "Ulia Wellness", href: "https://uliawellness.com" },
+    { name: "Dharmadhikari Ayurveda", href: "https://www.dharmadhikariayurved.com/" },
+    { name: "Leela Hospital", href: null },
+  ]},
 ] as const;
 const navLinks = [
   ["01", "Home", "#top"],
@@ -105,6 +143,7 @@ export default function Home() {
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activePartnerCategory, setActivePartnerCategory] = useState(0);
+  const [hoveredPartner, setHoveredPartner] = useState<string | null>(null);
 
   // All page-wide motion and ScrollTriggers live in one scoped GSAP context.
   useEffect(() => {
@@ -574,24 +613,47 @@ export default function Home() {
           </div>
           <div className="partners-interactive">
             <nav className="partner-categories" aria-label="Partner categories">
-              {partnerCategories.map(([category], index) => (
+              {partnerCategories.map((category, index) => (
                 <button
                   type="button"
-                  key={category}
+                  key={category.name}
                   className={activePartnerCategory === index ? "partner-category is-active" : "partner-category"}
-                  onClick={() => setActivePartnerCategory(index)}
+                  onClick={() => { setActivePartnerCategory(index); setHoveredPartner(null); }}
                 >
-                  <span>{String(index + 1).padStart(2, "0")}</span>{category}
+                  <span>{String(index + 1).padStart(2, "0")}</span>{category.name}
                 </button>
               ))}
             </nav>
             <div className="partner-grid" aria-live="polite">
-              {partnerCategories[activePartnerCategory][1].map((partner) => (
-                <article className="partner-card" key={partner}>
-                  <span className="partner-card-mark">DA / PARTNER</span>
-                  <strong>{partner}</strong>
-                  <span className="partner-card-arrow">↗</span>
-                </article>
+              {partnerCategories[activePartnerCategory].partners.map((partner) => (
+                <div className="partner-card-wrap" key={partner.name}>
+                  {partner.href ? (
+                    <a
+                      className="partner-card"
+                      href={partner.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      onMouseEnter={() => setHoveredPartner(partner.href)}
+                      onMouseLeave={() => setHoveredPartner(null)}
+                      onFocus={() => setHoveredPartner(partner.href)}
+                    >
+                      <span className="partner-card-mark">DA / PARTNER</span>
+                      <strong>{partner.name}</strong>
+                      <span className="partner-card-arrow">↗</span>
+                    </a>
+                  ) : (
+                    <article className="partner-card">
+                      <span className="partner-card-mark">DA / PARTNER</span>
+                      <strong>{partner.name}</strong>
+                      <span className="partner-card-arrow">—</span>
+                    </article>
+                  )}
+                  {partner.href && hoveredPartner === partner.href && (
+                    <div className="partner-preview" aria-hidden="true">
+                      <iframe src={partner.href} title={partner.name} loading="lazy" />
+                    </div>
+                  )}
+                </div>
               ))}
             </div>
           </div>
