@@ -42,6 +42,7 @@ export default function CounterNumber({
       gsap.from(state, {
         value: 0,
         duration: 1.8,
+        immediateRender: false,
         ease: "power3.out",
         snap: { value: decimals === 0 ? 1 : 0.1 },
         scrollTrigger: {
