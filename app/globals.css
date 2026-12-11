@@ -282,9 +282,9 @@ body{overflow-x:hidden}
 .principles-stage-head{display:flex;justify-content:space-between;align-items:center;color:#77766f;font-size:8px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
 .principles-progress{height:2px;background:#d2d0c8;overflow:hidden;margin-bottom:20px}
 .principles-progress-fill{height:100%;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left center}
-.principles-viewport{width:100%;overflow:hidden}
-.principles-track{display:flex;gap:16px;width:max-content;will-change:transform}
-.principle-card{position:relative;flex:0 0 440px;width:440px;min-height:330px;padding:25px 27px;background:#f7f6f2;border:1px solid #d8d6ce;border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.principles-viewport{width:100%;overflow:visible}
+.principles-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%}
+.principle-card{position:relative;min-width:0;min-height:330px;padding:25px 27px;background:#f7f6f2;border:1px solid #d8d6ce;border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
 .principle-card:before{content:"";position:absolute;width:210px;height:210px;border:1px solid #dedcd4;border-radius:50%;right:-85px;bottom:-85px;transition:transform .7s,border-color .7s}
 .principle-card:hover:before{transform:scale(1.35);border-color:#b4b1a7}
 .principle-card-top{display:flex;justify-content:space-between;align-items:center;color:#77766f}
@@ -319,7 +319,7 @@ footer{padding-bottom:80px}
  .services-split{gap:3.5vw}
  .service-visual-sticky{height:420px}
  .service-row{padding:25px 8px}
- .principle-card{flex-basis:390px;width:390px}
+ .principle-card{width:auto}
 }
 @media(max-width:1023px){
  .principles-stage{padding-bottom:0}
