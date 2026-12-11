@@ -103,10 +103,10 @@ export default function Home() {
     const context = gsap.context(() => {
       const hero = root.querySelector<HTMLElement>(".hero-stage");
       const header = root.querySelector<HTMLElement>(".header");
-      const wordmarkTarget = root.querySelector<HTMLElement>(".wordmark-first-i");
       const scrollProgress = root.querySelector<HTMLElement>(".scroll-progress");
       const heroLines = gsap.utils.toArray<HTMLElement>("[data-hero-line]");
       const heroImage = root.querySelector<HTMLElement>("[data-hero-image]");
+      const floatingMenu = root.querySelector<HTMLElement>(".floating-menu");
       const magnetic = root.querySelector<HTMLElement>("[data-magnetic]");
       const manifestoBlock = root.querySelector<HTMLElement>(".manifesto-copy");
       const manifestoWords = gsap.utils.toArray<HTMLElement>("[data-manifesto-word]");
@@ -145,35 +145,58 @@ export default function Home() {
       });
 
       const heroFrame = root.querySelector<HTMLElement>(".hero-visual-frame");
-      if (hero && heroImage && heroFrame && wordmarkTarget) {
+      if (hero && heroImage && heroFrame) {
         const heroChrome = heroFrame.querySelectorAll<HTMLElement>(".hero-status-pill, .hero-visual-coordinate, .hero-visual-index, .hero-image-shade");
-        const heroMotion = ScrollTrigger.create({
-          trigger: hero,
-          start: "top top",
-          end: "+=1150",
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const frameRect = hero.getBoundingClientRect();
-            const targetRect = wordmarkTarget.getBoundingClientRect();
-            const dotSize = Math.max(22, Math.min(34, targetRect.height * 0.72));
-            const targetLeft = targetRect.left + targetRect.width * 0.5 - dotSize * 0.5 - frameRect.left;
-            const targetTop = targetRect.top + targetRect.height * 0.5 - dotSize * 0.5 - frameRect.top;
-            const progress = self.progress;
-            gsap.set(heroFrame, {
-              left: targetLeft * progress,
-              top: targetTop * progress,
-              width: window.innerWidth * (1 - progress) + dotSize * progress,
-              height: window.innerHeight * (1 - progress) + dotSize * progress,
-              borderRadius: 28 * progress + "%",
-              scale: 1,
-            });
-            gsap.set(heroChrome, { autoAlpha: 1 - progress });
-            gsap.set(heroImage, { scale: 1 + 0.08 * progress, yPercent: -5 * progress });
+        gsap.to(heroFrame, {
+          autoAlpha: 0,
+          scale: 1.08,
+          yPercent: -4,
+          ease: "none",
+          scrollTrigger: {
+            trigger: hero,
+            start: "top top",
+            end: "+=560",
+            scrub: 1,
+            invalidateOnRefresh: true,
           },
         });
-        cleanupFns.push(() => heroMotion.kill());
+        gsap.to(heroLines, {
+          yPercent: -18,
+          autoAlpha: 0,
+          ease: "none",
+          stagger: 0.04,
+          scrollTrigger: {
+            trigger: hero,
+            start: "top top",
+            end: "+=560",
+            scrub: 1,
+          },
+        });
+        gsap.to(heroChrome, {
+          autoAlpha: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: hero,
+            start: "top top",
+            end: "+=360",
+            scrub: 1,
+          },
+        });
+        if (floatingMenu) {
+          gsap.to(floatingMenu, {
+            width: 58,
+            height: 58,
+            padding: 0,
+            borderRadius: "50%",
+            ease: "none",
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "+=360",
+              scrub: 1,
+            },
+          });
+        }
       }
 
       if (magnetic) {
@@ -488,8 +511,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section intro" id="about">
-        <div className="section-label"><span>01 — Vision</span><span>Branding / Design / Strategy</span></div>
+      <section className="thesis-transition" aria-label="Our vision">
+        <div className="thesis-label">01 — Vision</div>
         <div className="manifesto-wrap">
           <span className="manifesto-overline">Our vision</span>
           <p className="manifesto-copy">
@@ -498,6 +521,10 @@ export default function Home() {
             ))}
           </p>
         </div>
+      </section>
+
+      <section className="section intro" id="about">
+        <div className="section-label"><span>02 — Vision in practice</span><span>Branding / Design / Strategy</span></div>
         <div className="intro-lower">
           <strong>We’re here to revolutionize marketing.</strong>
           <p>Our vision is to transform the digital marketing landscape by upholding integrity, trust and ethics in every strategy and interaction. We build enduring partnerships through innovative solutions, exceptional results and transparent communication.</p>
