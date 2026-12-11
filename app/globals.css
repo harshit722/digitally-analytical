@@ -76,3 +76,8 @@
  .principles>div svg{display:block;grid-column:3;grid-row:1}
 }
 @media(hover:hover) and (min-width:801px){.service-row:hover .service-preview{filter:saturate(.9)}}
+
+@media(min-width:801px){
+ .approach{min-height:180vh}
+ .principles-viewport{position:sticky;top:22vh}
+}
