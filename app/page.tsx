@@ -9,7 +9,32 @@ const logos=["SRM","BuildStreet","Karvaan","On The Moon","Comfonomics","Amity","
 const navLinks=[["01","Home","#top"],["02","What we do","#services"],["03","Selected work","#work"],["04","Our approach","#about"],["05","Let’s talk","#contact"]];
 const navVariants={closed:{transition:{staggerChildren:0.035,staggerDirection:-1}},open:{transition:{staggerChildren:0.06,delayChildren:0.16}}};
 const navItemVariants={closed:{opacity:0,y:22},open:{opacity:1,y:0,transition:{duration:.45,ease:[.22,1,.36,1]}}};
-export default function Home(){const[menu,setMenu]=useState(false),[selected,setSelected]=useState(0),[service,setService]=useState(0),[scrolled,setScrolled]=useState(false);const c=cases[selected];const heroRef=useRef<HTMLElement>(null);const{scrollYProgress}=useScroll({target:heroRef,offset:["start start","end start"]});const heroY=useTransform(scrollYProgress,[0,1],[0,115]);const marqueeControls=useAnimationControls();useEffect(()=>{marqueeControls.start({x:["0%","-50%"],transition:{duration:32,ease:"linear",repeat:Infinity}})},[marqueeControls]);useEffect(()=>{const onScroll=()=>setScrolled(window.scrollY>24);onScroll();window.addEventListener("scroll",onScroll,{passive:true});return()=>window.removeEventListener("scroll",onScroll)},[]);return <main>
+export default function Home() {
+  const [menu, setMenu] = useState(false);
+  const [selected, setSelected] = useState(0);
+  const [service, setService] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const c = cases[selected];
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, 115]);
+  const marqueeControls = useAnimationControls();
+
+  useEffect(() => {
+    marqueeControls.start({
+      x: ["0%", "-50%"],
+      transition: { duration: 32, ease: "linear", repeat: Infinity },
+    });
+  }, [marqueeControls]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return <main>
 <header className={scrolled?"header is-scrolled":"header"}><a className="wordmark" href="#top">digitally<br/><i>analytical.</i></a><span className="header-note"><b/> Independent creative & growth studio</span><button className="menu-trigger" onClick={()=>setMenu(true)}><b/> Menu <Menu size={16}/></button></header>
 <AnimatePresence>{menu&&<motion.div className="menu-overlay" initial={{y:"-100%"}} animate={{y:0}} exit={{y:"-100%"}} transition={{duration:.62,ease:[.22,1,.36,1]}}><div className="menu-top"><a className="wordmark inverse" href="#top" onClick={()=>setMenu(false)}>digitally<br/><i>analytical.</i></a><button className="menu-trigger" onClick={()=>setMenu(false)}>Close <X/></button></div><motion.nav variants={navVariants} initial="closed" animate="open" exit="closed">{navLinks.map(([n,t,h])=><motion.a variants={navItemVariants} key={n} href={h} onClick={()=>setMenu(false)}><small>{n}</small><span>{t}</span><motion.span className="drawer-arrow" whileHover={{x:7,y:-5}}><ArrowUpRight/></motion.span></motion.a>)}</motion.nav><div className="menu-bottom">Make attention perform. <a href="mailto:contact@digitallyanalytical.in">contact@digitallyanalytical.in</a></div></motion.div>}</AnimatePresence>
 <section className="hero" id="top" ref={heroRef}><motion.div className="hero-photo" style={{y:heroY}}/><div className="hero-top"><span>Independent by nature. Analytical by design.</span><span>Kanpur · India · Everywhere</span></div><div className="hero-content"><motion.p className="eyebrow" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.42,duration:.6}}><b/> Creative meets measurable</motion.p><h1 className="hero-title"><span className="title-mask"><motion.span initial={{y:"110%"}} animate={{y:0}} transition={{duration:.9,ease:[.22,1,.36,1]}}>Make</motion.span></span><span className="title-mask"><motion.span initial={{y:"110%"}} animate={{y:0}} transition={{duration:.9,delay:.12,ease:[.22,1,.36,1]}}>attention <em>perform.</em></motion.span></span></h1><div className="hero-bottom"><motion.p initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.55,duration:.6}}>We build brands, demand and digital experiences for businesses ready to move forward. Thoughtful creative. Clear strategy. Outcomes you can measure.</motion.p><MagneticLink href="#contact" className="cta light hero-cta" delay={.67}><b/> Book a discovery call <ArrowUpRight/></MagneticLink></div></div><div className="hero-index"><span>01 / 05</span><span>Scroll to explore ↓</span></div></section>
