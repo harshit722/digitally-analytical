@@ -618,3 +618,9 @@ footer{padding-bottom:80px}
 .hero-kicker{display:none!important}
 .header-note{z-index:4}
 @media(max-width:800px){.thesis-label{left:6vw}}
+
+
+/* Preserve the established bottom-centre menu control. */
+.floating-menu{top:auto!important;right:auto!important;bottom:24px!important;left:50%!important;transform:translateX(-50%)!important;width:232px!important;height:58px!important;padding:0 26px!important;border:1px solid var(--lime)!important;border-radius:999px!important;background:var(--lime)!important;color:#181817!important;box-shadow:0 14px 36px #00000028!important}
+.floating-menu:before{display:none}
+.floating-menu svg{display:block}
