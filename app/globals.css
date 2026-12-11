@@ -609,3 +609,12 @@ footer{padding-bottom:80px}
 .hero-title,.section-heading h2,.comparison-heading h2,.work-heading h2,.change-heading h2,.approach-manifesto h2,.contact-main h2{letter-spacing:-.075em}
 .hero-title em,.inner-hero h1 em,.inner-section h2 em{color:#fff!important}
 .industry-card,.change-card,.case-card,.metric,.principle-card{border-color:var(--line)}
+
+
+/* Final collision fix: section-local labels and a quiet hero chrome. */
+.thesis-transition{position:relative}
+.thesis-label{position:absolute;top:22px;left:5.6vw;z-index:2}
+.hero-status-pill,.hero-visual-coordinate{display:none!important}
+.hero-kicker{display:none!important}
+.header-note{z-index:4}
+@media(max-width:800px){.thesis-label{left:6vw}}
