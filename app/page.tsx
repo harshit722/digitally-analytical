@@ -1,65 +1,646 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
-import {AnimatePresence,motion,useScroll,useTransform,useAnimationControls,useMotionValue,useSpring} from "framer-motion";
-import {ArrowUpRight,Menu,X} from "lucide-react";
-import { MotionReveal, StaggerGroup, StaggerItem, AnimatedCounter, MagneticLink } from "../components/motion";
+
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import CounterNumber from "../components/CounterNumber";
 import { mediaAssets } from "../src/config/mediaAssets";
-const services=[["01","Performance marketing","Paid media built around profitable acquisition, not vanity metrics.","Google · Meta · LinkedIn"],["02","Brand & creative","Distinctive identities and campaigns that make people feel something — then act.","Positioning · Identity · Campaigns"],["03","Web & digital experience","Thoughtful digital experiences designed to turn interest into action.","Websites · CRO · E-commerce"],["04","Social & content","A consistent point of view, expressed through content people want to spend time with.","Social · Video · Editorial"],["05","AI & marketing intelligence","Automation and connected data that make better marketing decisions possible.","AI · Automation · Analytics"],["06","Strategy & consulting","A sharper commercial direction for brands ready for their next stage.","Research · Go-to-market · Growth"]];
-const cases=[{client:"BuildStreet",type:"Social media · B2B",title:"Making expertise impossible to ignore.",a:"361%",al:"Increase in unique visitors",b:"1,200%",bl:"Increase in followers",desc:"A LinkedIn-first content strategy aligned to BuildStreet’s brand goals, vision and voice. The result: stronger reach, meaningful engagement and a more credible digital presence.",img:mediaAssets.cases.buildStreet},{client:"Karvaan Travels",type:"Lead generation · Travel",title:"Turning travel intent into conversations.",a:"1,100%",al:"ROAS since 2021",b:"23,690",bl:"Communications started",desc:"Audience targeting and campaign optimisation aligned to Karvaan’s destinations and offers, driving measurable demand and sustained customer conversations.",img:mediaAssets.cases.karvaan},{client:"On The Moon",type:"E-commerce · Consumer",title:"A launch with lift from month one.",a:"100%",al:"ROAS in first month",b:"220%",bl:"ROAS in second month",desc:"A focused launch strategy for a phone-accessory brand, combining audience insight, paid social and a clear product story to build early sales momentum.",img:mediaAssets.cases.onTheMoon}];
-const logos=["SRM","BuildStreet","Karvaan","On The Moon","Comfonomics","Amity","LPU","Sathyabama"];
-const navLinks=[["01","Home","#top"],["02","Services","#services"],["03","Blogs","/blogs"],["04","Portfolio","#work"],["05","About","#about"]];
-const navVariants={closed:{transition:{staggerChildren:0.035,staggerDirection:-1}},open:{transition:{staggerChildren:0.06,delayChildren:0.16}}};
-const navItemVariants={closed:{opacity:0,y:22},open:{opacity:1,y:0,transition:{duration:.45,ease:[.22,1,.36,1]}}};
+
+gsap.registerPlugin(ScrollTrigger);
+
+const services = [
+  ["01", "Performance marketing", "Paid media built around profitable acquisition, not vanity metrics.", "Google · Meta · LinkedIn"],
+  ["02", "Brand & creative", "Distinctive identities and campaigns that make people feel something — then act.", "Positioning · Identity · Campaigns"],
+  ["03", "Web & digital experience", "Thoughtful digital experiences designed to turn interest into action.", "Websites · CRO · E-commerce"],
+  ["04", "Social & content", "A consistent point of view, expressed through content people want to spend time with.", "Social · Video · Editorial"],
+  ["05", "AI & marketing intelligence", "Automation and connected data that make better marketing decisions possible.", "AI · Automation · Analytics"],
+  ["06", "Strategy & consulting", "A sharper commercial direction for brands ready for their next stage.", "Research · Go-to-market · Growth"],
+] as const;
+
+const cases = [
+  {
+    client: "BuildStreet",
+    type: "Social media · B2B",
+    title: "Making expertise impossible to ignore.",
+    description: "A LinkedIn-first content strategy aligned to BuildStreet’s brand goals, vision and voice. The result: stronger reach, meaningful engagement and a more credible digital presence.",
+    image: mediaAssets.cases.buildStreet,
+    first: { value: 361, suffix: "%", label: "Increase in unique visitors" },
+    second: { value: 1200, suffix: "%", label: "Increase in followers" },
+  },
+  {
+    client: "Karvaan Travels",
+    type: "Lead generation · Travel",
+    title: "Turning travel intent into conversations.",
+    description: "Audience targeting and campaign optimisation aligned to Karvaan’s destinations and offers, driving measurable demand and sustained customer conversations.",
+    image: mediaAssets.cases.karvaan,
+    first: { value: 1100, suffix: "%", label: "ROAS since 2021" },
+    second: { value: 23690, suffix: "", label: "Communications started" },
+  },
+  {
+    client: "On The Moon",
+    type: "E-commerce · Consumer",
+    title: "A launch with lift from month one.",
+    description: "A focused launch strategy for a phone-accessory brand, combining audience insight, paid social and a clear product story to build early sales momentum.",
+    image: mediaAssets.cases.onTheMoon,
+    first: { value: 100, suffix: "%", label: "ROAS in first month" },
+    second: { value: 220, suffix: "%", label: "ROAS in second month" },
+  },
+] as const;
+
+const logos = ["SRM", "BuildStreet", "Karvaan", "On The Moon", "Comfonomics", "Amity", "LPU", "Sathyabama"];
+const navLinks = [
+  ["01", "Home", "#top"],
+  ["02", "Services", "#services"],
+  ["03", "Blogs", "/blogs"],
+  ["04", "Portfolio", "#work"],
+  ["05", "About", "#about"],
+] as const;
+
+const manifesto = "Good marketing gets noticed. Great marketing moves business.".split(" ");
+
+const comparison = [
+  ["Strategy", "Starts with a channel or deliverable.", "Starts with the business goal, audience and real friction."],
+  ["Creative", "Campaigns built to fill a content calendar.", "Creative shaped by audience insight and a clear reason to exist."],
+  ["Data & AI", "Reporting as a rear-view measurement.", "Analytics and automation connected to better decisions."],
+  ["Speed", "Work moves through disconnected hand-offs.", "Strategy, creative and execution work in one connected system."],
+  ["Accountability", "Activity and output are the end of the conversation.", "Progress is measured against agreed business outcomes."],
+] as const;
+
+const principles = [
+  ["01", "Understand before acting", "We start with the business, audience and real friction."],
+  ["02", "Make it mean something", "Creative should earn attention, not simply fill a calendar."],
+  ["03", "Measure what matters", "Clear objectives, transparent reporting and learning loops."],
+  ["04", "Keep moving forward", "Test, refine and build on what the evidence tells us."],
+] as const;
+
 export default function Home() {
-  const [menu, setMenu] = useState(false);
-  const [selected, setSelected] = useState(0);
-  const [service, setService] = useState(0);
-  const [scrolled, setScrolled] = useState(false);
-  const c = cases[selected];
-  const heroRef = useRef<HTMLElement>(null);
-  const caseRef = useRef<HTMLDivElement>(null);
-  const approachRef = useRef<HTMLElement>(null);
-  const principlesRef = useRef<HTMLDivElement>(null);
-  const approachImageRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const pageScroll = useScroll();
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const heroPointerX = useSpring(pointerX, { stiffness: 70, damping: 22, mass: 0.7 });
-  const heroPointerY = useSpring(pointerY, { stiffness: 70, damping: 22, mass: 0.7 });
-  const heroY = useTransform(scrollYProgress, [0, 1], [0, 115]);
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
-  const { scrollYProgress: caseProgress } = useScroll({ target: caseRef, offset: ["start end", "end start"] });
-  const caseScale = useTransform(caseProgress, [0, 1], [1.12, 1]);
-  const { scrollYProgress: approachProgress } = useScroll({ target: approachRef, offset: ["start start", "end end"] });
-  const principlesX = useTransform(approachProgress, [0, 1], ["0%", "-45%"]);
-  const { scrollYProgress: approachImageProgress } = useScroll({ target: approachImageRef, offset: ["start end", "end start"] });
-  const approachImageScale = useTransform(approachImageProgress, [0, 1], [1.16, 1]);
-  const approachImageY = useTransform(approachImageProgress, [0, 1], [36, -36]);
-  const marqueeControls = useAnimationControls();
+  const rootRef = useRef<HTMLElement>(null);
+  const serviceVisualRef = useRef<HTMLDivElement>(null);
+  const casePanelRef = useRef<HTMLDivElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const [activeService, setActiveService] = useState(0);
+  const [selectedCase, setSelectedCase] = useState(0);
+  const [drawerVisible, setDrawerVisible] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const selected = cases[selectedCase];
 
+  // All page-wide motion and ScrollTriggers live in one scoped GSAP context.
   useEffect(() => {
-    marqueeControls.start({
-      x: ["0%", "-50%"],
-      transition: { duration: 32, ease: "linear", repeat: Infinity },
-    });
-  }, [marqueeControls]);
+    const root = rootRef.current;
+    if (!root) return;
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const context = gsap.context(() => {
+      const hero = root.querySelector<HTMLElement>(".hero-stage");
+      const heroLines = gsap.utils.toArray<HTMLElement>("[data-hero-line]");
+      const heroImage = root.querySelector<HTMLElement>("[data-hero-image]");
+      const magnetic = root.querySelector<HTMLElement>("[data-magnetic]");
+      const manifestoBlock = root.querySelector<HTMLElement>(".manifesto-copy");
+      const manifestoWords = gsap.utils.toArray<HTMLElement>("[data-manifesto-word]");
+      const rows = gsap.utils.toArray<HTMLElement>("[data-service-row]");
+      const comparisonRows = gsap.utils.toArray<HTMLElement>("[data-comparison-row]");
+      const dividers = gsap.utils.toArray<HTMLElement>("[data-comparison-divider]");
+      const marquee = root.querySelector<HTMLElement>(".logo-marquee-track");
+      const approachImage = root.querySelector<HTMLElement>("[data-approach-image]");
+
+      gsap.from(heroLines, {
+        yPercent: 100,
+        autoAlpha: 0,
+        duration: 1.05,
+        stagger: 0.1,
+        ease: "power4.out",
+        delay: 0.16,
+      });
+
+      gsap.from(".hero-kicker, .hero-description, .hero-cta", {
+        y: 24,
+        autoAlpha: 0,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: "power3.out",
+        delay: 0.45,
+      });
+
+      if (hero && heroImage) {
+        gsap.fromTo(
+          heroImage,
+          { scale: 1.15 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.8,
+            },
+          },
+        );
+        gsap.to(heroImage, {
+          yPercent: -7,
+          ease: "none",
+          scrollTrigger: {
+            trigger: hero,
+            start: "top top",
+            end: "bottom top",
+            scrub: 1,
+          },
+        });
+      }
+
+      if (magnetic) {
+        const move = (event: PointerEvent) => {
+          const bounds = magnetic.getBoundingClientRect();
+          const x = (event.clientX - bounds.left - bounds.width / 2) * 0.14;
+          const y = (event.clientY - bounds.top - bounds.height / 2) * 0.18;
+          gsap.to(magnetic, { x, y, duration: 0.35, ease: "power3.out" });
+        };
+        const reset = () => gsap.to(magnetic, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.35)" });
+        magnetic.addEventListener("pointermove", move);
+        magnetic.addEventListener("pointerleave", reset);
+        context.add(() => {
+          magnetic.removeEventListener("pointermove", move);
+          magnetic.removeEventListener("pointerleave", reset);
+        });
+      }
+
+      if (manifestoBlock && manifestoWords.length) {
+        gsap.to(manifestoWords, {
+          opacity: 1,
+          stagger: 0.05,
+          ease: "none",
+          scrollTrigger: {
+            trigger: manifestoBlock,
+            start: "top 75%",
+            end: "bottom 35%",
+            scrub: 0.6,
+          },
+        });
+      }
+
+      gsap.utils.toArray<HTMLElement>("[data-reveal-lines]").forEach((block) => {
+        const lines = block.querySelectorAll<HTMLElement>(".reveal-line-inner");
+        gsap.from(lines, {
+          yPercent: 110,
+          autoAlpha: 0,
+          duration: 0.85,
+          stagger: 0.1,
+          ease: "power4.out",
+          scrollTrigger: { trigger: block, start: "top 82%", once: true },
+        });
+      });
+
+      rows.forEach((row, index) => {
+        gsap.from(row, {
+          y: 34,
+          autoAlpha: 0,
+          duration: 0.75,
+          delay: index * 0.04,
+          ease: "power3.out",
+          scrollTrigger: { trigger: row, start: "top 90%", once: true },
+        });
+        ScrollTrigger.create({
+          trigger: row,
+          start: "top center",
+          end: "bottom center",
+          onEnter: () => setActiveService(index),
+          onEnterBack: () => setActiveService(index),
+        });
+      });
+
+      dividers.forEach((divider) => {
+        gsap.fromTo(
+          divider,
+          { scaleX: 0, transformOrigin: "left center" },
+          {
+            scaleX: 1,
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: { trigger: divider, start: "top 88%", once: true },
+          },
+        );
+      });
+
+      comparisonRows.forEach((row) => {
+        const highlight = row.querySelector<HTMLElement>(".comparison-highlight");
+        if (!highlight) return;
+        gsap.set(highlight, { xPercent: -100 });
+        const enter = () => gsap.to(highlight, { xPercent: 0, duration: 0.5, ease: "power3.out" });
+        const leave = () => gsap.to(highlight, { xPercent: 100, duration: 0.42, ease: "power2.inOut" });
+        row.addEventListener("pointerenter", enter);
+        row.addEventListener("pointerleave", leave);
+        context.add(() => {
+          row.removeEventListener("pointerenter", enter);
+          row.removeEventListener("pointerleave", leave);
+        });
+      });
+
+      if (marquee) {
+        const ticker = gsap.to(marquee, { xPercent: -50, duration: 30, ease: "none", repeat: -1 });
+        const pause = () => ticker.pause();
+        const play = () => ticker.play();
+        marquee.addEventListener("pointerenter", pause);
+        marquee.addEventListener("pointerleave", play);
+        context.add(() => {
+          marquee.removeEventListener("pointerenter", pause);
+          marquee.removeEventListener("pointerleave", play);
+        });
+      }
+
+      if (approachImage) {
+        gsap.fromTo(
+          approachImage,
+          { scale: 1.1 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: approachImage,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.8,
+            },
+          },
+        );
+      }
+
+      // Desktop: pin the principles stage and translate its card track.
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        const stage = root.querySelector<HTMLElement>(".principles-stage");
+        const viewport = root.querySelector<HTMLElement>(".principles-viewport");
+        const track = root.querySelector<HTMLElement>(".principles-track");
+        const progress = root.querySelector<HTMLElement>(".principles-progress-fill");
+        if (!stage || !viewport || !track || !progress) return;
+
+        const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+        const endDistance = () => "+=" + Math.max(distance(), window.innerHeight * 0.7);
+
+        gsap.to(track, {
+          x: () => -distance(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: stage,
+            start: "top top+=88",
+            end: endDistance,
+            pin: true,
+            scrub: 1,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+          },
+        });
+        gsap.fromTo(
+          progress,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: stage,
+              start: "top top+=88",
+              end: endDistance,
+              scrub: 1,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      });
+
+      mm.add("(max-width: 1023px)", () => {
+        const cards = gsap.utils.toArray<HTMLElement>(".principle-card");
+        cards.forEach((card) => {
+          gsap.from(card, {
+            y: 35,
+            autoAlpha: 0,
+            duration: 0.7,
+            ease: "power3.out",
+            scrollTrigger: { trigger: card, start: "top 88%", once: true },
+          });
+        });
+      });
+
+      // Recalculate trigger geometry as editorial images and fonts finish loading.
+      const images = Array.from(root.querySelectorAll("img"));
+      const refresh = () => ScrollTrigger.refresh();
+      images.forEach((image) => image.addEventListener("load", refresh));
+      const fontsReady = document.fonts?.ready;
+      fontsReady?.then(refresh);
+      requestAnimationFrame(refresh);
+      window.addEventListener("load", refresh, { once: true });
+
+      context.add(() => {
+        images.forEach((image) => image.removeEventListener("load", refresh));
+        window.removeEventListener("load", refresh);
+        mm.revert();
+      });
+    }, root);
+
+    return () => context.revert();
   }, []);
 
-  return (<main onPointerMove={(event)=>{const rect=event.currentTarget.getBoundingClientRect();pointerX.set((event.clientX-rect.width/2)*0.018);pointerY.set((event.clientY-rect.height/2)*0.018);}} onPointerLeave={()=>{pointerX.set(0);pointerY.set(0);}}>
-<motion.div className="scroll-progress" style={{scaleX:pageScroll.scrollYProgress}} />
-<header className={scrolled?"header is-scrolled":"header"}><a className="wordmark" href="#top">digitally<br/><i>analytical.</i></a><span className="header-note"><b/> Independent creative & growth studio</span><button className="menu-trigger" onClick={()=>setMenu(true)}><b/> Menu <Menu size={16}/></button></header>
-<AnimatePresence>{menu&&<motion.div className="menu-overlay" initial={{y:"-100%"}} animate={{y:0}} exit={{y:"-100%"}} transition={{duration:.62,ease:[.22,1,.36,1]}}><div className="menu-top"><a className="wordmark inverse" href="#top" onClick={()=>setMenu(false)}>digitally<br/><i>analytical.</i></a><button className="menu-trigger" onClick={()=>setMenu(false)}>Close <X/></button></div><motion.nav className="menu-nav-scroll" variants={navVariants} initial="closed" animate="open" exit="closed">{navLinks.map(([n,t,h])=><motion.a variants={navItemVariants} key={n} href={h} onClick={()=>setMenu(false)}><small>{n}</small><span>{t}</span><motion.span className="drawer-arrow" whileHover={{x:7,y:-5}}><ArrowUpRight/></motion.span></motion.a>)}</motion.nav><div className="menu-bottom">Make attention perform. <a href="mailto:contact@digitallyanalytical.in">contact@digitallyanalytical.in</a></div></motion.div>}</AnimatePresence>
-<section className="hero" id="top" ref={heroRef}><motion.div className="hero-photo" style={{x:heroPointerX,y:heroY,scale:heroScale,backgroundImage:"linear-gradient(90deg,#080908a8,#08090820 80%),linear-gradient(0deg,#080908b3,transparent 65%),url("+mediaAssets.hero+")"}}/><div className="hero-top"><span>Independent by nature. Analytical by design.</span><span>Kanpur · India · Everywhere</span></div><motion.div className="hero-orbit hero-orbit-a" style={{x:heroPointerX,y:heroPointerY}} animate={{rotate:360}} transition={{duration:38,repeat:Infinity,ease:"linear"}}><span/><i/></motion.div><motion.div className="hero-orbit hero-orbit-b" animate={{y:[0,-24,0],rotate:[0,8,0]}} transition={{duration:9,repeat:Infinity,ease:"easeInOut"}}><span/></motion.div><motion.div className="hero-coordinate" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:1.15,duration:1}}>DA / 01<br/>STRATEGY × CREATIVE × SIGNAL</motion.div><div className="hero-content"><motion.p className="eyebrow" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:.42,duration:.6}}><b/> Creative meets measurable</motion.p><h1 className="hero-title"><span className="title-mask"><motion.span initial={{y:"110%"}} animate={{y:0}} transition={{duration:.9,ease:[.22,1,.36,1]}}>Make</motion.span></span><span className="title-mask"><motion.span initial={{y:"110%"}} animate={{y:0}} transition={{duration:.9,delay:.12,ease:[.22,1,.36,1]}}>attention <em>perform.</em></motion.span></span></h1><div className="hero-bottom"><motion.p initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:.55,duration:.6}}>We build brands, demand and digital experiences for businesses ready to move forward. Thoughtful creative. Clear strategy. Outcomes you can measure.</motion.p><MagneticLink href="#contact" className="cta light hero-cta" delay={.67}><b/> Book a discovery call <ArrowUpRight/></MagneticLink></div></div><div className="hero-index"><span>01 / 05</span><span>Scroll to explore ↓</span></div></section>
-<section className="section intro" id="about"><div className="section-label"><span>01 — A point of view</span><span>Strategy / Creativity / Performance</span></div><h2 className="headline-mask"><span><motion.span initial={{y:"100%"}} whileInView={{y:0}} viewport={{once:true,amount:"some"}} transition={{duration:.75,ease:[.22,1,.36,1]}}>Good marketing gets noticed.</motion.span></span><span><motion.span initial={{y:"100%"}} whileInView={{y:0}} viewport={{once:true,amount:"some"}} transition={{duration:.75,delay:.08,ease:[.22,1,.36,1]}}>Great marketing <em>moves business.</em></motion.span></span></h2><div className="intro-lower"><strong>We’re Digitally Analytical.</strong><p>An independent creative and advertising studio bringing strategy, design, media and technology into one connected approach. The best work lives where sharp thinking meets brave ideas — and where every idea has a reason to exist.</p><a className="round-link" href="#services">↘</a></div><StaggerGroup className="metrics">{[["50+","Clients","Across sectors and growth stages."],["120+","Projects completed","Creative, digital and performance."],["4.2+ yrs","Client retention","Historical site-reported figure."],["10L+","Leads generated","Across education and other campaigns."]].map(x=><StaggerItem className="metric" key={x[1]}><strong><AnimatedCounter value={x[0]==="4.2+ yrs"?4.2:x[0]==="10L+"?10:parseInt(x[0],10)} suffix={x[0]==="4.2+ yrs"?"+ yrs":x[0]==="10L+"?"L+":"+"} decimals={x[0]==="4.2+ yrs"?1:0}/></strong><b>{x[1]}</b><small>{x[2]}</small></StaggerItem>)}</StaggerGroup><div className="logo-band"><span className="micro">Some of the teams we’ve worked with</span><div className="marquee"><motion.div className="marquee-track" animate={marqueeControls} onHoverStart={()=>marqueeControls.stop()} onHoverEnd={()=>marqueeControls.start({x:["0%","-50%"],transition:{duration:32,ease:"linear",repeat:Infinity}})}>{[...logos,...logos].map((l,i)=><b key={i}>{l}</b>)}</motion.div></div></div></section>
-<section className="section services" id="services"><div className="section-label"><span>02 — What we do</span><span>One connected growth system</span></div><div className="section-heading"><h2 className="headline-mask"><span><motion.span initial={{y:"100%"}} whileInView={{y:0}} viewport={{once:true,amount:"some"}} transition={{duration:.75,ease:[.22,1,.36,1]}}>Built around</motion.span></span><span><motion.span initial={{y:"100%"}} whileInView={{y:0}} viewport={{once:true,amount:"some"}} transition={{duration:.75,delay:.08,ease:[.22,1,.36,1]}}><em>your next move.</em></motion.span></span></h2><MotionReveal><p>No off-the-shelf playbooks. We bring the right mix of people, platforms and perspective to the problem in front of you.</p></MotionReveal></div><div className="service-list">{services.map((s,i)=><motion.button initial={{opacity:0,y:34}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:"some"}} whileHover={{backgroundColor:"rgba(255,255,255,.96)",y:-5,scale:1.006}} transition={{duration:.42,delay:i*.045,ease:[.22,1,.36,1]}} className={service===i?"service-row active":"service-row"} key={s[0]} onMouseEnter={()=>setService(i)} onFocus={()=>setService(i)} onClick={()=>setService(i)}><small>{s[0]}</small><span><strong>{s[1]}</strong><i>{s[3]}</i></span><p>{s[2]}</p><motion.span className="service-preview" initial={{opacity:0,x:18}} animate={{opacity:service===i?1:0,x:service===i?0:18}} transition={{duration:.28}}><img src={mediaAssets.services[i]} alt="" /></motion.span><motion.em animate={{x:service===i?6:0}} transition={{type:"spring",stiffness:300,damping:20}}>↗</motion.em></motion.button>)}</div><div className="services-foot"><span><b/> Curious by default. Focused by design.</span><MagneticLink href="#contact" className="cta">Find your fit <ArrowUpRight/></MagneticLink></div></section>
-<section className="section work" id="work"><div className="section-label"><span>03 — Selected work</span><span>Proof, not promises</span></div><div className="section-heading"><h2 className="headline-mask"><span><motion.span initial={{y:"100%"}} whileInView={{y:0}} viewport={{once:true,amount:"some"}} transition={{duration:.75,ease:[.22,1,.36,1]}}>Work that</motion.span></span><span><motion.span initial={{y:"100%"}} whileInView={{y:0}} viewport={{once:true,amount:"some"}} transition={{duration:.75,delay:.08,ease:[.22,1,.36,1]}}><em>works harder.</em></motion.span></span></h2><MotionReveal><p>A selection of outcomes from partnerships built on clear goals, considered creative and continuous optimisation.</p></MotionReveal></div><div className="case-tabs">{cases.map((w,i)=><button className={selected===i?"chosen":""} key={w.client} onClick={()=>setSelected(i)}><small>0{i+1}</small>{w.client}{selected===i&&<motion.span className="tab-pill" layoutId="case-pill" transition={{type:"spring",stiffness:380,damping:32}}/>}<ArrowUpRight/></button>)}</div><AnimatePresence mode="wait"><motion.div ref={caseRef} className="case-card" key={c.client} initial={{opacity:0,y:42,rotateX:2}} animate={{opacity:1,y:0,rotateX:0}} exit={{opacity:0,y:-18,scale:.985}} whileHover={{y:-8,rotateX:1,rotateY:-.6}} transition={{duration:.58,ease:[.22,1,.36,1]}} style={{transformPerspective:1400}}><div className="case-image"><motion.img src={c.img} alt={c.client+" case study"} style={{scale:caseScale}} whileHover={{scale:1.07}} transition={{duration:1.1,ease:[.22,1,.36,1]}}/><div className="case-image-shade"/><span>{c.type}</span><strong>{c.client}</strong></div><div className="case-copy"><div className="case-top"><span className="micro">Case study / 0{selected+1}</span><span className="micro">India</span></div><h3>{c.title}</h3><p>{c.desc}</p><div className="results"><div><strong><AnimatedCounter value={parseInt(c.a.replace(/,/g,""),10)} suffix={c.a.includes("%")?"%":""}/></strong><span>{c.al}</span></div><div><strong><AnimatedCounter value={parseInt(c.b.replace(/,/g,""),10)} suffix={c.b.includes("%")?"%":""}/></strong><span>{c.bl}</span></div></div><small className="disclaimer">Historical results supplied for the original agency website. Measurement periods and attribution methodologies may vary by engagement.</small></div></motion.div></AnimatePresence><div className="work-foot"><span>More stories are being curated.</span><MagneticLink href="mailto:contact@digitallyanalytical.in?subject=Show%20me%20more%20work" className="cta">Request the full portfolio <ArrowUpRight/></MagneticLink></div></section>
-<section className="section approach" id="approach" ref={approachRef}><div className="section-label"><span>04 — How we think</span><span>Creative instinct / Analytical rigour</span></div><div className="approach-manifesto"><h2 className="headline-mask"><span><motion.span initial={{y:"100%"}} whileInView={{y:0}} viewport={{once:true,amount:"some"}} transition={{duration:.75,ease:[.22,1,.36,1]}}>Less noise.</motion.span></span><span><motion.span initial={{y:"100%"}} whileInView={{y:0}} viewport={{once:true,amount:"some"}} transition={{duration:.75,delay:.08,ease:[.22,1,.36,1]}}>More <em>signal.</em></motion.span></span></h2><div className="approach-image" ref={approachImageRef}><motion.img src={mediaAssets.approach} alt="Editorial creative workspace" style={{scale:approachImageScale,y:approachImageY}} whileHover={{scale:1.2}} transition={{duration:1.1,ease:[.22,1,.36,1]}} /></div></div><div className="approach-grid"><span className="micro">● The DA approach</span><div><p>We don’t separate the big idea from the business objective. We bring creative thinking, channel expertise and data into the same conversation — so the work looks distinct, feels coherent and earns its place in the numbers.</p><MagneticLink href="#contact" className="cta">Let’s make something matter <ArrowUpRight/></MagneticLink></div></div><motion.div ref={principlesRef} className="principles-viewport"><motion.div className="principles" style={{x:principlesX}}>{[["01","Understand before acting","We start with the business, audience and real friction."],["02","Make it mean something","Creative should earn attention, not simply fill a calendar."],["03","Measure what matters","Clear objectives, transparent reporting and learning loops."],["04","Keep moving forward","Test, refine and build on what the evidence tells us."]].map(x=><StaggerItem key={x[0]}><small>{x[0]}</small><strong>{x[1]}</strong><span>{x[2]}</span><ArrowUpRight/></StaggerItem>)}</motion.div></motion.div></section>
-<section className="section contact" id="contact"><div className="section-label"><span>05 — Start a conversation</span><span>Good things start with a hello</span></div><div className="contact-main"><h2 className="headline-mask"><span><motion.span initial={{y:"100%"}} whileInView={{y:0}} viewport={{once:true,amount:"some"}} transition={{duration:.75,ease:[.22,1,.36,1]}}>Have a good</motion.span></span><span><motion.span initial={{y:"100%"}} whileInView={{y:0}} viewport={{once:true,amount:"some"}} transition={{duration:.75,delay:.08,ease:[.22,1,.36,1]}}><em>problem?</em></motion.span></span></h2><div><p>Tell us where you want to go. We’ll bring the questions, perspective and a plan for what comes next.</p><MagneticLink href="mailto:contact@digitallyanalytical.in" className="contact-link">Let’s talk <ArrowUpRight/></MagneticLink></div></div><div className="contact-details"><div><small>Email</small><a href="mailto:contact@digitallyanalytical.in">contact@digitallyanalytical.in</a></div><div><small>Call</small><a href="tel:+919840386008">+91 98403 86008</a></div><div><small>Based in</small><span>India · Working everywhere</span></div></div><footer><a className="wordmark inverse" href="#top">digitally<br/><i>analytical.</i></a><span>© {new Date().getFullYear()} Digitally Analytical</span><div><a href="#services">Services</a><a href="#work">Work</a><a href="mailto:contact@digitallyanalytical.in">Contact</a></div><b>Make attention perform. ↗</b></footer></section>
-</main>); }
+  // Crossfade the pinned service image when a row becomes active.
+  useEffect(() => {
+    const container = serviceVisualRef.current;
+    if (!container) return;
+    const activeImage = container.querySelector<HTMLElement>(`[data-service-image="${activeService}"]`);
+    const allImages = gsap.utils.toArray<HTMLElement>("[data-service-image]", container);
+    const context = gsap.context(() => {
+      gsap.to(allImages, { autoAlpha: 0, scale: 1.08, duration: 0.55, ease: "power2.out" });
+      if (activeImage) {
+        gsap.fromTo(activeImage, { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: "power3.out" });
+      }
+    }, container);
+    return () => context.revert();
+  }, [activeService]);
+
+  // Case-study switch transitions and counter remounts are scoped to this panel.
+  useEffect(() => {
+    const panel = casePanelRef.current;
+    if (!panel) return;
+    const context = gsap.context(() => {
+      gsap.fromTo(panel, { autoAlpha: 0, y: 26, filter: "blur(5px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.62, ease: "power3.out" });
+      gsap.from(panel.querySelectorAll(".case-result"), { y: 18, autoAlpha: 0, duration: 0.55, stagger: 0.1, delay: 0.12, ease: "power3.out" });
+    }, panel);
+    return () => context.revert();
+  }, [selectedCase]);
+
+  // Editorial drawer: full-screen slide with staggered navigation links.
+  useEffect(() => {
+    const drawer = drawerRef.current;
+    if (!drawer) return;
+    const context = gsap.context(() => {
+      const links = drawer.querySelectorAll(".drawer-link");
+      if (drawerOpen) {
+        gsap.fromTo(drawer, { yPercent: -100 }, { yPercent: 0, duration: 0.78, ease: "power4.out" });
+        gsap.from(links, { y: 30, autoAlpha: 0, duration: 0.58, stagger: 0.06, delay: 0.2, ease: "power3.out" });
+        gsap.from(".drawer-footer", { y: 14, autoAlpha: 0, duration: 0.5, delay: 0.48 });
+      } else {
+        gsap.to(drawer, { yPercent: -100, duration: 0.62, ease: "power3.inOut", onComplete: () => setDrawerVisible(false) });
+      }
+    }, drawer);
+    return () => context.revert();
+  }, [drawerOpen]);
+
+  const openDrawer = () => {
+    setDrawerVisible(true);
+    setDrawerOpen(true);
+  };
+
+  const closeDrawer = () => setDrawerOpen(false);
+
+  return (
+    <main>
+      <header className="header">
+        <a className="wordmark" href="#top" aria-label="Digitally Analytical home">
+          digitally<br/><i>analytical.</i>
+        </a>
+        <span className="header-note"><b/> Independent creative & growth studio</span>
+      </header>
+
+      {drawerVisible && (
+        <div className="menu-overlay" ref={drawerRef}>
+          <div className="menu-top">
+            <a className="wordmark inverse" href="#top" onClick={closeDrawer}>digitally<br/><i>analytical.</i></a>
+            <button className="drawer-close" onClick={closeDrawer} aria-label="Close navigation"><X size={21}/> Close</button>
+          </div>
+          <nav className="menu-nav-scroll" aria-label="Main navigation">
+            {navLinks.map(([number, title, href]) => (
+              <a className="drawer-link" key={number} href={href} onClick={closeDrawer}>
+                <small>{number}</small><span>{title}</span><ArrowUpRight/>
+              </a>
+            ))}
+          </nav>
+          <div className="drawer-footer">
+            <span>Make attention perform.</span>
+            <a href="mailto:contact@digitallyanalytical.in">contact@digitallyanalytical.in</a>
+          </div>
+        </div>
+      )}
+
+      <button className="floating-menu" onClick={drawerVisible ? closeDrawer : openDrawer} aria-expanded={drawerOpen} aria-label={drawerOpen ? "Close menu" : "Open menu"}>
+        <span>{drawerOpen ? "Close" : "Menu"}</span>{drawerOpen ? <X size={18}/> : <Menu size={18}/>}
+      </button>
+
+      <section className="hero-stage" id="top" aria-label="Digitally Analytical introduction">
+        <div className="hero-copy">
+          <p className="eyebrow hero-kicker"><b/> Creative meets measurable</p>
+          <h1 className="hero-title">
+            <span className="hero-line"><span data-hero-line>Make attention</span></span>
+            <span className="hero-line"><span data-hero-line><em>perform.</em></span></span>
+          </h1>
+          <p className="hero-description">We build brands, demand and digital experiences for businesses ready to move forward. Thoughtful creative. Clear strategy. Outcomes you can measure.</p>
+          <a href="#contact" className="hero-cta" data-magnetic>
+            <span>Book a discovery call</span><ArrowUpRight size={18}/>
+          </a>
+          <div className="hero-footnote"><span>Independent by nature. Analytical by design.</span><span>Kanpur · India · Everywhere</span></div>
+        </div>
+        <div className="hero-visual">
+          <div className="hero-visual-frame">
+            <img src={mediaAssets.hero} alt="Contemporary creative studio workspace" data-hero-image/>
+            <div className="hero-image-shade"/>
+            <div className="hero-visual-coordinate">DA / 01<br/>STRATEGY × CREATIVE × SIGNAL</div>
+            <div className="hero-status-pill"><b/> Accepting Q1/Q2 Growth Partners</div>
+            <div className="hero-visual-index"><span>01 / 05</span><span>Scroll to explore ↓</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section intro" id="about">
+        <div className="section-label"><span>01 — A point of view</span><span>Strategy / Creativity / Performance</span></div>
+        <div className="manifesto-wrap">
+          <span className="manifesto-overline">A point of view</span>
+          <p className="manifesto-copy">
+            {manifesto.map((word, index) => (
+              <span data-manifesto-word key={index}>{word}{index < manifesto.length - 1 ? " " : ""}</span>
+            ))}
+          </p>
+        </div>
+        <div className="intro-lower">
+          <strong>We’re Digitally Analytical.</strong>
+          <p>An independent creative and advertising studio bringing strategy, design, media and technology into one connected approach. The best work lives where sharp thinking meets brave ideas — and where every idea has a reason to exist.</p>
+          <a className="round-link" href="#services" aria-label="Explore services">↘</a>
+        </div>
+        <div className="metrics">
+          <div className="metric">
+            <strong><CounterNumber value={50} suffix="+"/></strong>
+            <b>Clients</b><small>Across sectors and growth stages.</small>
+          </div>
+          <div className="metric">
+            <strong><CounterNumber value={120} suffix="+"/></strong>
+            <b>Projects completed</b><small>Creative, digital and performance.</small>
+          </div>
+          <div className="metric">
+            <strong><CounterNumber value={4.2} suffix="+ yrs" decimals={1}/></strong>
+            <b>Client retention</b><small>Historical site-reported figure.</small>
+          </div>
+          <div className="metric">
+            <strong><CounterNumber value={10} suffix="L+"/></strong>
+            <b>Leads generated</b><small>Across education and other campaigns.</small>
+          </div>
+        </div>
+        <div className="logo-band">
+          <span className="micro">Some of the teams we’ve worked with</span>
+          <div className="marquee">
+            <div className="logo-marquee-track">{[...logos, ...logos].map((logo, index) => <b key={index}>{logo}</b>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section services services-section" id="services">
+        <div className="section-label"><span>02 — What we do</span><span>One connected growth system</span></div>
+        <div className="services-split">
+          <aside className="service-visual-column">
+            <div className="service-visual-sticky" ref={serviceVisualRef}>
+              <div className="service-visual-frame">
+                {services.map((item, index) => (
+                  <img
+                    key={item[0]}
+                    src={mediaAssets.services[index]}
+                    alt={`${item[1]} visual`}
+                    data-service-image={index}
+                    className="service-visual-image"
+                    style={{ opacity: index === 0 ? 1 : 0 }}
+                  />
+                ))}
+                <div className="service-visual-shade"/>
+                <div className="service-visual-top"><span>DA / CAPABILITIES</span><span>{services[activeService][0]} / 06</span></div>
+                <div className="service-visual-bottom">
+                  <span className="service-visual-badge">{services[activeService][1]}</span>
+                  <strong>Strategy.<br/>Creative.<br/><em>Performance.</em></strong>
+                  <span className="service-kpi">Outcome-led growth system ↗</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+          <div className="service-content-column">
+            <div className="section-heading services-heading">
+              <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Built around</span></span><span className="reveal-line"><span className="reveal-line-inner"><em>your next move.</em></span></span></h2>
+              <p>No off-the-shelf playbooks. We bring the right mix of people, platforms and perspective to the problem in front of you.</p>
+            </div>
+            <div className="service-list">
+              {services.map((service, index) => (
+                <button
+                  className={activeService === index ? "service-row active" : "service-row"}
+                  data-service-row
+                  key={service[0]}
+                  onMouseEnter={() => setActiveService(index)}
+                  onFocus={() => setActiveService(index)}
+                  onClick={() => setActiveService(index)}
+                >
+                  <small>{service[0]}</small>
+                  <span className="service-row-copy"><strong>{service[1]}</strong><i>{service[3]}</i><span>{service[2]}</span></span>
+                  <ArrowUpRight className="service-row-arrow" size={22}/>
+                </button>
+              ))}
+            </div>
+            <div className="services-foot"><span><b/> Curious by default. Focused by design.</span><a href="#contact" className="cta">Find your fit <ArrowUpRight size={17}/></a></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section comparison-section">
+        <div className="section-label"><span>A different way to move forward</span><span>Typical agencies / Digitally Analytical</span></div>
+        <div className="comparison-heading">
+          <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Not more marketing.</span></span><span className="reveal-line"><span className="reveal-line-inner"><em>More meaning.</em></span></span></h2>
+          <p>Different thinking changes the work — and what the work is built to achieve.</p>
+        </div>
+        <div className="comparison-table">
+          <div className="comparison-table-head"><span>Dimension</span><span>Typical agencies</span><span>With Digitally Analytical</span></div>
+          {comparison.map(([dimension, typical, da]) => (
+            <div className="comparison-row" data-comparison-row key={dimension}>
+              <div className="comparison-highlight"/>
+              <strong>{dimension}</strong><span>{typical}</span><b>{da}</b>
+              <div className="comparison-divider" data-comparison-divider/>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section work" id="work">
+        <div className="section-label"><span>03 — Selected work</span><span>Proof, not promises</span></div>
+        <div className="section-heading work-heading">
+          <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Work that</span></span><span className="reveal-line"><span className="reveal-line-inner"><em>works harder.</em></span></span></h2>
+          <p>A selection of outcomes from partnerships built on clear goals, considered creative and continuous optimisation.</p>
+        </div>
+        <div className="case-tabs" role="tablist" aria-label="Selected case studies">
+          {cases.map((item, index) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selectedCase === index}
+              className={selectedCase === index ? "case-tab chosen" : "case-tab"}
+              onClick={() => setSelectedCase(index)}
+              key={item.client}
+            >
+              <small>0{index + 1}</small>{item.client}<ArrowUpRight size={15}/>
+            </button>
+          ))}
+        </div>
+        <div className="case-card" role="tabpanel" ref={casePanelRef} key={selected.client}>
+          <div className="case-image">
+            <img src={selected.image} alt={selected.client+" case study"} />
+            <div className="case-image-shade"/>
+            <span>{selected.type}</span><strong>{selected.client}</strong>
+          </div>
+          <div className="case-copy">
+            <div className="case-top"><span className="micro">Case study / 0{selectedCase + 1}</span><span className="micro">India</span></div>
+            <h3>{selected.title}</h3>
+            <p>{selected.description}</p>
+            <div className="results">
+              <div className="case-result"><strong><CounterNumber key={selected.client+"-a"} value={selected.first.value} suffix={selected.first.suffix}/></strong><span>{selected.first.label}</span></div>
+              <div className="case-result"><strong><CounterNumber key={selected.client+"-b"} value={selected.second.value} suffix={selected.second.suffix}/></strong><span>{selected.second.label}</span></div>
+            </div>
+            <small className="disclaimer">Historical results supplied for the original agency website. Measurement periods and attribution methodologies may vary by engagement.</small>
+          </div>
+        </div>
+        <div className="work-foot"><span>More stories are being curated.</span><a href="mailto:contact@digitallyanalytical.in?subject=Show%20me%20more%20work" className="cta">Request the full portfolio <ArrowUpRight size={17}/></a></div>
+      </section>
+
+      <section className="section approach" id="approach">
+        <div className="section-label"><span>04 — How we think</span><span>Creative instinct / Analytical rigour</span></div>
+        <div className="approach-manifesto">
+          <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Less noise.</span></span><span className="reveal-line"><span className="reveal-line-inner">More <em>signal.</em></span></span></h2>
+          <div className="approach-image"><img src={mediaAssets.approach} alt="Editorial creative workspace" data-approach-image/></div>
+        </div>
+        <div className="approach-grid">
+          <span className="micro">● The DA approach</span>
+          <div><p>We don’t separate the big idea from the business objective. We bring creative thinking, channel expertise and data into the same conversation — so the work looks distinct, feels coherent and earns its place in the numbers.</p><a href="#contact" className="cta">Let’s make something matter <ArrowUpRight size={17}/></a></div>
+        </div>
+        <div className="principles-stage">
+          <div className="principles-stage-head"><span>How we move</span><span>01 — 04</span></div>
+          <div className="principles-progress"><div className="principles-progress-fill"/></div>
+          <div className="principles-viewport">
+            <div className="principles-track">
+              {principles.map(([number, title, description]) => (
+                <article className="principle-card" key={number}>
+                  <div className="principle-card-top"><small>{number}</small><ArrowUpRight size={22}/></div>
+                  <h3>{title}</h3><p>{description}</p>
+                  <span className="principle-card-mark">DA / 0{number.replace("0", "")}</span>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section contact" id="contact">
+        <div className="section-label"><span>05 — Start a conversation</span><span>Good things start with a hello</span></div>
+        <div className="contact-main">
+          <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Have a good</span></span><span className="reveal-line"><span className="reveal-line-inner"><em>problem?</em></span></span></h2>
+          <div><p>Tell us where you want to go. We’ll bring the questions, perspective and a plan for what comes next.</p><a href="mailto:contact@digitallyanalytical.in" className="contact-link">Let’s talk <ArrowUpRight size={20}/></a></div>
+        </div>
+        <div className="contact-details">
+          <div><small>Email</small><a href="mailto:contact@digitallyanalytical.in">contact@digitallyanalytical.in</a></div>
+          <div><small>Call</small><a href="tel:+919840386008">+91 98403 86008</a></div>
+          <div><small>Based in</small><span>India · Working everywhere</span></div>
+        </div>
+        <footer>
+          <a className="wordmark inverse" href="#top">digitally<br/><i>analytical.</i></a>
+          <span>© {new Date().getFullYear()} Digitally Analytical</span>
+          <div><a href="#services">Services</a><a href="#work">Work</a><a href="mailto:contact@digitallyanalytical.in">Contact</a></div>
+          <b>Make attention perform. ↗</b>
+        </footer>
+      </section>
+    </main>
+  );
+}
