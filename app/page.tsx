@@ -456,7 +456,7 @@ export default function Home() {
   const closeDrawer = () => setDrawerOpen(false);
 
   return (
-    <main>
+    <main ref={rootRef}>
       <div className="scroll-progress" aria-hidden="true" />
       <header className="header">
         <a className="wordmark" href="#top" aria-label="Digitally Analytical home">
