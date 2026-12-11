@@ -49,6 +49,19 @@ const cases = [
 ] as const;
 
 const logos = ["SRM", "BuildStreet", "Karvaan", "On The Moon", "Comfonomics", "Amity", "LPU", "Sathyabama"];
+
+const partnerCategories = [
+  ["Education consultants / universities", ["Globegread", "College Chalo", "University Enquiry", "AIA Design & Innovation Academy", "SRM"]],
+  ["Media agencies", ["Visivo", "The Perfectionist", "Hashtag Orange"]],
+  ["Fashion & clothing", ["Struct", "Msafiri"]],
+  ["Real estate & B2B engineering", ["Sheetal Infrastructure", "BuildStreet", "Comfonomics"]],
+  ["F&B", ["Imperfecto", "Mysore Cafe", "By A Diabetic Chef"]],
+  ["Manufacturing B2B", ["G-Lender", "FMLS", "Essar International"]],
+  ["Software B2B", ["AIgent"]],
+  ["App & ecommerce", ["On The Moon", "FreshMeat", "Anupama"]],
+  ["Travel, hospitality & entertainment", ["Karvaan", "Udbhav", "Appurva Gupta"]],
+  ["Health, wellness & hospitals", ["Aum Netralaya", "Elite Wellbeing", "Ulia", "Dharmadhikari Ayurveda", "Leela Hospital"]],
+] as const;
 const navLinks = [
   ["01", "Home", "#top"],
   ["02", "About", "/about"],
@@ -91,6 +104,7 @@ export default function Home() {
   const [selectedCase, setSelectedCase] = useState(0);
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activePartnerCategory, setActivePartnerCategory] = useState(0);
 
   // All page-wide motion and ScrollTriggers live in one scoped GSAP context.
   useEffect(() => {
@@ -553,10 +567,33 @@ export default function Home() {
             <b>Projects completed</b><small>Creative, digital and performance.</small>
           </div>
         </div>
-        <div className="logo-band">
-          <span className="micro">Our valued associates</span>
-          <div className="marquee">
-            <div className="logo-marquee-track">{[...logos, ...logos].map((logo, index) => <b key={index}>{logo}</b>)}</div>
+        <div className="partners-band">
+          <div className="partners-heading">
+            <span className="micro">Our valued associates</span>
+            <h3>Partners across<br/><em>different worlds.</em></h3>
+          </div>
+          <div className="partners-interactive">
+            <nav className="partner-categories" aria-label="Partner categories">
+              {partnerCategories.map(([category], index) => (
+                <button
+                  type="button"
+                  key={category}
+                  className={activePartnerCategory === index ? "partner-category is-active" : "partner-category"}
+                  onClick={() => setActivePartnerCategory(index)}
+                >
+                  <span>{String(index + 1).padStart(2, "0")}</span>{category}
+                </button>
+              ))}
+            </nav>
+            <div className="partner-grid" aria-live="polite">
+              {partnerCategories[activePartnerCategory][1].map((partner) => (
+                <article className="partner-card" key={partner}>
+                  <span className="partner-card-mark">DA / PARTNER</span>
+                  <strong>{partner}</strong>
+                  <span className="partner-card-arrow">↗</span>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
