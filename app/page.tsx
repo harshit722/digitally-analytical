@@ -10,20 +10,20 @@ import { mediaAssets } from "../src/config/mediaAssets";
 gsap.registerPlugin(ScrollTrigger);
 
 const services = [
-  ["01", "Performance marketing", "Paid media built around profitable acquisition, not vanity metrics.", "Google · Meta · LinkedIn"],
-  ["02", "Brand & creative", "Distinctive identities and campaigns that make people feel something — then act.", "Positioning · Identity · Campaigns"],
-  ["03", "Web & digital experience", "Thoughtful digital experiences designed to turn interest into action.", "Websites · CRO · E-commerce"],
-  ["04", "Social & content", "A consistent point of view, expressed through content people want to spend time with.", "Social · Video · Editorial"],
-  ["05", "AI & marketing intelligence", "Automation and connected data that make better marketing decisions possible.", "AI · Automation · Analytics"],
-  ["06", "Strategy & consulting", "A sharper commercial direction for brands ready for their next stage.", "Research · Go-to-market · Growth"],
+  ["01", "Paid media", "Be visible to the customers who matter, with campaigns shaped by data and human insight.", "Meta · Google · LinkedIn"],
+  ["02", "Branding", "Build a distinctive identity and a clear reason for people to choose you.", "Positioning · Voice · Identity"],
+  ["03", "Design", "Turn strategy into digital experiences, campaigns and content people want to engage with.", "Web · Campaigns · Content"],
+  ["04", "Strategy", "Find the clearest path from business ambition to measurable market movement.", "Research · Planning · Growth"],
+  ["05", "Media & PR", "Earn attention across the channels where your audience already spends time.", "Media · PR · Partnerships"],
+  ["06", "AI intelligence", "Combine human emotion with AI intelligence to move faster without losing the point of view.", "AI · Automation · Analytics"],
 ] as const;
 
 const cases = [
   {
     client: "BuildStreet",
     type: "Social media · B2B",
-    title: "Making expertise impossible to ignore.",
-    description: "A LinkedIn-first content strategy aligned to BuildStreet’s brand goals, vision and voice. The result: stronger reach, meaningful engagement and a more credible digital presence.",
+    title: "Social media that made expertise impossible to ignore.",
+    description: "A LinkedIn content strategy aligned to BuildStreet’s goals, vision and tone, creating stronger reach, meaningful engagement and a more credible digital presence.",
     image: mediaAssets.cases.buildStreet,
     first: { value: 361, suffix: "%", label: "Increase in unique visitors" },
     second: { value: 1200, suffix: "%", label: "Increase in followers" },
@@ -41,7 +41,7 @@ const cases = [
     client: "On The Moon",
     type: "E-commerce · Consumer",
     title: "A launch with lift from month one.",
-    description: "A focused launch strategy for a phone-accessory brand, combining audience insight, paid social and a clear product story to build early sales momentum.",
+    description: "A focused phone-covers launch combining audience insight, paid social and a clear product story to build early sales momentum.",
     image: mediaAssets.cases.onTheMoon,
     first: { value: 100, suffix: "%", label: "ROAS in first month" },
     second: { value: 220, suffix: "%", label: "ROAS in second month" },
@@ -57,21 +57,21 @@ const navLinks = [
   ["05", "About", "#about"],
 ] as const;
 
-const manifesto = "Good marketing gets noticed. Great marketing moves business.".split(" ");
+const manifesto = "We are here to revolutionize the world of marketing.".split(" ");
 
 const comparison = [
-  ["Strategy", "Starts with a channel or deliverable.", "Starts with the business goal, audience and real friction."],
-  ["Creative", "Campaigns built to fill a content calendar.", "Creative shaped by audience insight and a clear reason to exist."],
-  ["Data & AI", "Reporting as a rear-view measurement.", "Analytics and automation connected to better decisions."],
-  ["Speed", "Work moves through disconnected hand-offs.", "Strategy, creative and execution work in one connected system."],
-  ["Accountability", "Activity and output are the end of the conversation.", "Progress is measured against agreed business outcomes."],
+  ["Emotion", "Creative without a commercial point of view.", "Human emotion gives the work a reason to be remembered."],
+  ["Intelligence", "Data treated as a rear-view measurement.", "AI intelligence and insight make better decisions possible."],
+  ["Customisation", "Off-the-shelf playbooks for every business.", "A tactical approach shaped around your market position."],
+  ["Integrity", "Activity and output are the end of the conversation.", "Transparency, honesty and fairness guide every interaction."],
+  ["Impact", "Ideas that attract attention but stop there.", "Creative, technology and strategy focused on business goals."],
 ] as const;
 
 const principles = [
-  ["01", "Understand before acting", "We start with the business, audience and real friction."],
-  ["02", "Make it mean something", "Creative should earn attention, not simply fill a calendar."],
-  ["03", "Measure what matters", "Clear objectives, transparent reporting and learning loops."],
-  ["04", "Keep moving forward", "Test, refine and build on what the evidence tells us."],
+  ["01", "Vision", "We transform the digital marketing landscape with integrity, trust and ethics."],
+  ["02", "Emotion", "We build narratives that make brands human, relevant and memorable."],
+  ["03", "Intelligence", "We use data, technology and AI to make informed decisions."],
+  ["04", "Impact", "We measure ourselves by the sustainable growth we create."],
 ] as const;
 
 export default function Home() {
@@ -433,12 +433,14 @@ export default function Home() {
 
       <section className="hero-stage" id="top" aria-label="Digitally Analytical introduction">
         <div className="hero-copy">
-          <p className="eyebrow hero-kicker"><b/> Creative meets measurable</p>
+          <p className="eyebrow hero-kicker"><b/> Human emotion × AI intelligence</p>
           <h1 className="hero-title">
-            <span className="hero-line"><span data-hero-line>Make attention</span></span>
-            <span className="hero-line"><span data-hero-line><em>perform.</em></span></span>
+            <span className="hero-line"><span data-hero-line>WE</span></span>
+            <span className="hero-line"><span data-hero-line><em>INSPIRE</em></span></span>
+            <span className="hero-line"><span data-hero-line>ENGAGE</span></span>
+            <span className="hero-line"><span data-hero-line><em>IMPACT</em></span></span>
           </h1>
-          <p className="hero-description">We build brands, demand and digital experiences for businesses ready to move forward. Thoughtful creative. Clear strategy. Outcomes you can measure.</p>
+          <p className="hero-description">Powered with human emotion and AI intelligence, we help brands engage globally through advertising, media, PR and creative strategy.</p>
           <a href="#contact" className="hero-cta" data-magnetic>
             <span>Book a discovery call</span><ArrowUpRight size={18}/>
           </a>
@@ -456,9 +458,9 @@ export default function Home() {
       </section>
 
       <section className="section intro" id="about">
-        <div className="section-label"><span>01 — A point of view</span><span>Strategy / Creativity / Performance</span></div>
+        <div className="section-label"><span>01 — Vision</span><span>Branding / Design / Strategy</span></div>
         <div className="manifesto-wrap">
-          <span className="manifesto-overline">A point of view</span>
+          <span className="manifesto-overline">Our vision</span>
           <p className="manifesto-copy">
             {manifesto.map((word, index) => (
               <span data-manifesto-word key={index}>{word}{index < manifesto.length - 1 ? " " : ""}</span>
@@ -466,8 +468,8 @@ export default function Home() {
           </p>
         </div>
         <div className="intro-lower">
-          <strong>We’re Digitally Analytical.</strong>
-          <p>An independent creative and advertising studio bringing strategy, design, media and technology into one connected approach. The best work lives where sharp thinking meets brave ideas — and where every idea has a reason to exist.</p>
+          <strong>We’re here to revolutionize marketing.</strong>
+          <p>Our vision is to transform the digital marketing landscape by upholding integrity, trust and ethics in every strategy and interaction. We build enduring partnerships through innovative solutions, exceptional results and transparent communication.</p>
           <a className="round-link" href="#services" aria-label="Explore services">↘</a>
         </div>
         <div className="metrics">
@@ -476,20 +478,20 @@ export default function Home() {
             <b>Clients</b><small>Across sectors and growth stages.</small>
           </div>
           <div className="metric">
-            <strong><CounterNumber value={120} suffix="+"/></strong>
-            <b>Projects completed</b><small>Creative, digital and performance.</small>
+            <strong><CounterNumber value={350} suffix="+"/></strong>
+            <b>Cups of coffee</b><small>Always one more before the next idea.</small>
           </div>
           <div className="metric">
-            <strong><CounterNumber value={4.2} suffix="+ yrs" decimals={1}/></strong>
+            <strong><CounterNumber value={2.5} suffix="+ yrs" decimals={1}/></strong>
             <b>Client retention</b><small>Historical site-reported figure.</small>
           </div>
           <div className="metric">
-            <strong><CounterNumber value={10} suffix="L+"/></strong>
+            <strong><CounterNumber value={200} suffix="+"/></strong>
             <b>Leads generated</b><small>Across education and other campaigns.</small>
           </div>
         </div>
         <div className="logo-band">
-          <span className="micro">Some of the teams we’ve worked with</span>
+          <span className="micro">Our valued associates</span>
           <div className="marquee">
             <div className="logo-marquee-track">{[...logos, ...logos].map((logo, index) => <b key={index}>{logo}</b>)}</div>
           </div>
@@ -497,7 +499,7 @@ export default function Home() {
       </section>
 
       <section className="section services services-section" id="services">
-        <div className="section-label"><span>02 — What we do</span><span>One connected growth system</span></div>
+        <div className="section-label"><span>02 — Our services</span><span>Branding / Design / Strategy</span></div>
         <div className="services-split">
           <aside className="service-visual-column">
             <div className="service-visual-sticky" ref={serviceVisualRef}>
@@ -524,8 +526,8 @@ export default function Home() {
           </aside>
           <div className="service-content-column">
             <div className="section-heading services-heading">
-              <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Built around</span></span><span className="reveal-line"><span className="reveal-line-inner"><em>your next move.</em></span></span></h2>
-              <p>No off-the-shelf playbooks. We bring the right mix of people, platforms and perspective to the problem in front of you.</p>
+              <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Our</span></span><span className="reveal-line"><span className="reveal-line-inner"><em>services.</em></span></span></h2>
+              <p>Our adept teams combine advertising, media, PR, design and technology to deliver top-tier results for the brands we work with.</p>
             </div>
             <div className="service-list">
               {services.map((service, index) => (
@@ -549,10 +551,10 @@ export default function Home() {
       </section>
 
       <section className="section comparison-section">
-        <div className="section-label"><span>A different way to move forward</span><span>Typical agencies / Digitally Analytical</span></div>
+        <div className="section-label"><span>03 — Why Digitally Analytical</span><span>A creative approach, backed with numbers</span></div>
         <div className="comparison-heading">
-          <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Not more marketing.</span></span><span className="reveal-line"><span className="reveal-line-inner"><em>More meaning.</em></span></span></h2>
-          <p>Different thinking changes the work — and what the work is built to achieve.</p>
+          <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Creative</span></span><span className="reveal-line"><span className="reveal-line-inner"><em>backed with numbers.</em></span></span></h2>
+          <p>We tailor every strategy to the business, market position and goals in front of us. Decisions are driven by data and insight, not assumptions.</p>
         </div>
         <div className="comparison-table">
           <div className="comparison-table-head"><span>Dimension</span><span>Typical agencies</span><span>With Digitally Analytical</span></div>
@@ -567,7 +569,7 @@ export default function Home() {
       </section>
 
       <section className="section work" id="work">
-        <div className="section-label"><span>03 — Selected work</span><span>Proof, not promises</span></div>
+        <div className="section-label"><span>04 — Portfolio</span><span>Proof, not promises</span></div>
         <div className="section-heading work-heading">
           <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Work that</span></span><span className="reveal-line"><span className="reveal-line-inner"><em>works harder.</em></span></span></h2>
           <p>A selection of outcomes from partnerships built on clear goals, considered creative and continuous optimisation.</p>
@@ -607,14 +609,14 @@ export default function Home() {
       </section>
 
       <section className="section approach" id="approach">
-        <div className="section-label"><span>04 — How we think</span><span>Creative instinct / Analytical rigour</span></div>
+        <div className="section-label"><span>05 — Company</span><span>DA in numbers / Collaboration</span></div>
         <div className="approach-manifesto">
-          <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">Less noise.</span></span><span className="reveal-line"><span className="reveal-line-inner">More <em>signal.</em></span></span></h2>
+          <h2 data-reveal-lines><span className="reveal-line"><span className="reveal-line-inner">People</span></span><span className="reveal-line"><span className="reveal-line-inner">make the <em>difference.</em></span></span></h2>
           <div className="approach-image"><img src={mediaAssets.approach} alt="Editorial creative workspace" data-approach-image/></div>
         </div>
         <div className="approach-grid">
-          <span className="micro">● The DA approach</span>
-          <div><p>We don’t separate the big idea from the business objective. We bring creative thinking, channel expertise and data into the same conversation — so the work looks distinct, feels coherent and earns its place in the numbers.</p><a href="#contact" className="cta">Let’s make something matter <ArrowUpRight size={17}/></a></div>
+          <span className="micro">● Collaboration</span>
+          <div><p>Our result-oriented team combines creativity, technological prowess and strategic intelligence, focused on achieving your business goals.</p><a href="#contact" className="cta">Start a conversation <ArrowUpRight size={17}/></a></div>
         </div>
         <div className="principles-stage">
           <div className="principles-stage-head"><span>How we move</span><span>01 — 04</span></div>
