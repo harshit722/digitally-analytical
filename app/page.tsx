@@ -488,6 +488,7 @@ export default function Home() {
       <button className="floating-menu" onClick={drawerVisible ? closeDrawer : openDrawer} aria-expanded={drawerOpen} aria-label={drawerOpen ? "Close menu" : "Open menu"}>
         <span>{drawerOpen ? "Close" : "Menu"}</span>{drawerOpen ? <X size={18}/> : <Menu size={18}/>}
       </button>
+      <span className="hero-dot" data-hero-dot aria-hidden="true"/>
 
       <section className="hero-stage" id="top" aria-label="Digitally Analytical introduction">
         <div className="hero-copy">
@@ -507,7 +508,6 @@ export default function Home() {
         <div className="hero-visual">
           <div className="hero-visual-frame">
             <img src={mediaAssets.hero} alt="Contemporary creative studio workspace" data-hero-image/>
-            <span className="hero-dot" data-hero-dot aria-hidden="true"/>
             <div className="hero-image-shade"/>
             <div className="hero-visual-coordinate">DA / 01<br/>STRATEGY × CREATIVE × SIGNAL</div>
             <div className="hero-status-pill"><b/> Accepting Q1/Q2 Growth Partners</div>
