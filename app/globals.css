@@ -642,3 +642,11 @@ footer{padding-bottom:80px}
 .hero-description{margin:34px 0 0!important;max-width:700px!important}
 .hero-cta{margin-top:28px!important;display:inline-flex!important}
 @media(max-width:800px){.hero-copy{left:6vw!important;bottom:7vh!important;width:88vw!important}.hero-title{max-width:100%!important}.hero-description{margin-top:24px!important}}
+
+
+/* Lower-left reference scale: keep the hero message compact and grounded. */
+.hero-copy{bottom:5vh!important;width:min(78vw,980px)!important}
+.hero-title{font-size:clamp(58px,7vw,104px)!important;line-height:.82!important;max-width:900px!important;margin:0!important}
+.hero-description{font-size:15px!important;line-height:1.55!important;margin-top:26px!important;max-width:620px!important}
+.hero-cta{margin-top:22px!important}
+@media(max-width:800px){.hero-copy{bottom:6vh!important;width:88vw!important}.hero-title{font-size:clamp(52px,14vw,92px)!important}.hero-description{font-size:13px!important}}
