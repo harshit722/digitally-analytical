@@ -487,7 +487,7 @@ export default function Home() {
           </div>
           <div className="metric">
             <strong><CounterNumber value={200} suffix="+"/></strong>
-            <b>Leads generated</b><small>Across education and other campaigns.</small>
+            <b>Projects completed</b><small>Creative, digital and performance.</small>
           </div>
         </div>
         <div className="logo-band">
