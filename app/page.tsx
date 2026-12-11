@@ -480,7 +480,7 @@ export default function Home() {
         <a className="wordmark" href="#top" aria-label="Digitally Analytical home">
           digit<span className="wordmark-first-i">i</span>tally<br/><i>analytical.</i>
         </a>
-        <span className="header-note"><b/> Independent creative & growth studio</span>
+        <span className="header-note"><b/> Independent creative & growth studio · Kanpur</span>
       </header>
 
       {drawerVisible && (
@@ -509,7 +509,7 @@ export default function Home() {
 
       <section className="hero-stage" id="top" aria-label="Digitally Analytical introduction">
         <div className="hero-copy">
-          <p className="eyebrow hero-kicker"><b/> Human emotion × AI intelligence</p>
+          <p className="eyebrow hero-kicker"><b/> Kanpur / India · Heritage × Industry × Now</p>
           <h1 className="hero-title">
             <span className="hero-line"><span data-hero-line>WE</span></span>
             <span className="hero-line"><span data-hero-line><em>INSPIRE</em></span></span>
