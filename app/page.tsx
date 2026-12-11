@@ -95,6 +95,8 @@ export default function Home() {
     let alive = true;
     const context = gsap.context(() => {
       const hero = root.querySelector<HTMLElement>(".hero-stage");
+      const header = root.querySelector<HTMLElement>(".header");
+      const scrollProgress = root.querySelector<HTMLElement>(".scroll-progress");
       const heroLines = gsap.utils.toArray<HTMLElement>("[data-hero-line]");
       const heroImage = root.querySelector<HTMLElement>("[data-hero-image]");
       const magnetic = root.querySelector<HTMLElement>("[data-magnetic]");
@@ -105,6 +107,16 @@ export default function Home() {
       const dividers = gsap.utils.toArray<HTMLElement>("[data-comparison-divider]");
       const marquee = root.querySelector<HTMLElement>(".logo-marquee-track");
       const approachImage = root.querySelector<HTMLElement>("[data-approach-image]");
+
+      const updateChrome = () => {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        if (scrollProgress) gsap.set(scrollProgress, { scaleX: progress });
+        header?.classList.toggle("is-scrolled", window.scrollY > 24);
+      };
+      updateChrome();
+      window.addEventListener("scroll", updateChrome, { passive: true });
+      cleanupFns.push(() => window.removeEventListener("scroll", updateChrome));
 
       gsap.from(heroLines, {
         yPercent: 100,
@@ -387,6 +399,7 @@ export default function Home() {
 
   return (
     <main>
+      <div className="scroll-progress" aria-hidden="true" />
       <header className="header">
         <a className="wordmark" href="#top" aria-label="Digitally Analytical home">
           digitally<br/><i>analytical.</i>
