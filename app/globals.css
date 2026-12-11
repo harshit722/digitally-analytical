@@ -79,7 +79,7 @@
 
 @media(min-width:801px){
  .approach{min-height:0!important}
- .principles-viewport{position:sticky;top:22vh}
+ .principles-viewport{position:relative;top:auto}
 }
 
 
