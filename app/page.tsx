@@ -379,19 +379,18 @@ export default function Home() {
     };
     const context = gsap.context(() => {
       const distance = () => Math.max(0, track.scrollWidth - stage.clientWidth);
-      const trigger = ScrollTrigger.create({
-        trigger: stage,
-        start: "top top+=92",
-        end: () => "+=" + Math.max(distance(), window.innerHeight * 1.35),
-        pin: true,
-        scrub: 1,
-        invalidateOnRefresh: true,
-        onUpdate: updateActive,
-      });
       gsap.to(track, {
         x: () => -distance(),
         ease: "none",
-        scrollTrigger: trigger,
+        scrollTrigger: {
+          trigger: stage,
+          start: "top top+=92",
+          end: () => "+=" + Math.max(distance(), window.innerHeight * 1.35),
+          pin: true,
+          scrub: 1,
+          invalidateOnRefresh: true,
+          onUpdate: updateActive,
+        },
       });
     }, stage);
     return () => context.revert();
