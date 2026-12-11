@@ -86,3 +86,61 @@
 .headline-mask{display:block}
 .headline-mask>span{display:block;overflow:hidden;padding:0 .04em .09em 0;margin-bottom:-.08em}
 .headline-mask>span>span{display:block;will-change:transform}
+
+
+/* Motion intensity: 90/100 — preserve the editorial system, amplify movement */
+.scroll-progress{position:fixed;z-index:100;top:0;left:0;right:0;height:2px;background:var(--lime);transform-origin:0 50%;box-shadow:0 0 16px #d4ff3380;pointer-events:none}
+.hero{isolation:isolate}
+.hero-photo{transform-origin:center center;will-change:transform;filter:saturate(.78) contrast(1.06)}
+.hero-orbit{position:absolute;z-index:1;pointer-events:none;border:1px solid #ffffff30;border-radius:50%;mix-blend-mode:screen}
+.hero-orbit-a{width:clamp(180px,24vw,360px);aspect-ratio:1;right:12%;top:18%;display:grid;place-items:center;opacity:.75}
+.hero-orbit-a:before,.hero-orbit-a:after{content:"";position:absolute;inset:12%;border:1px solid #ffffff22;border-radius:50%}
+.hero-orbit-a:after{inset:28%;border-color:#d4ff3350}
+.hero-orbit-a span{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 24px var(--lime);position:absolute;top:5%;left:50%}
+.hero-orbit-a i{width:5px;height:5px;border-radius:50%;background:#fff;position:absolute;right:11%;bottom:23%;box-shadow:0 0 18px #fff}
+.hero-orbit-b{width:clamp(90px,12vw,170px);aspect-ratio:1;right:27%;top:30%;border-color:#d4ff3338;opacity:.55}
+.hero-orbit-b span{position:absolute;inset:20%;border-radius:50%;background:radial-gradient(circle,#d4ff332c,transparent 70%);filter:blur(3px)}
+.hero-coordinate{position:absolute;z-index:2;right:5.6vw;bottom:28%;font-size:8px;letter-spacing:.16em;line-height:1.8;color:#ffffff8a;text-align:right;pointer-events:none}
+.hero-content{z-index:3}
+.hero-index{z-index:3}
+.hero-orbit,.hero-coordinate{will-change:transform,opacity}
+.metric{transition:transform .55s cubic-bezier(.22,1,.36,1),background .4s}
+.metric:hover{transform:translate3d(0,-9px,0);background:#ffffffa8}
+.logo-band{position:relative}
+.marquee-track{animation:none}
+.service-row{transform-origin:center left;will-change:transform,background-color}
+.service-preview img{transform:scale(1.06);transition:transform 1s cubic-bezier(.22,1,.36,1),filter .6s}
+.service-row:hover .service-preview img{transform:scale(1.16);filter:saturate(1.12)}
+.case-card{transform-style:preserve-3d;will-change:transform}
+.case-image{isolation:isolate}
+.case-image>img{transition:filter 1s}
+.case-card:hover .case-image>img{filter:saturate(1.12) contrast(1.03)}
+.case-image-shade{z-index:1}
+.case-image>span,.case-image>strong{z-index:2}
+.case-copy{position:relative}
+.results>div strong{display:inline-block;transition:transform .45s}
+.results>div:hover strong{transform:translateY(-5px)}
+.approach-image{position:relative;isolation:isolate;box-shadow:0 28px 80px #17171416}
+.approach-image:after{content:"";position:absolute;inset:0;border:1px solid #ffffff30;pointer-events:none}
+.approach-image img{will-change:transform}
+.principles>div{transition:background .5s,padding .5s}
+.principles>div:hover{background:#ffffff60;padding-left:14px}
+.cta,.round-link,.contact-link,.menu-trigger{transition:transform .35s cubic-bezier(.22,1,.36,1),background .3s,border-color .3s,gap .3s}
+.cta:hover,.contact-link:hover{transform:translateY(-3px)}
+.round-link:hover{transform:rotate(-45deg) scale(1.08)}
+.menu-trigger:hover{transform:translateY(-2px);border-color:#d4ff3380}
+.headline-mask>span>span{backface-visibility:hidden}
+::selection{background:var(--lime);color:var(--ink)}
+@keyframes ambientPulse{0%,100%{opacity:.28;transform:scale(.96)}50%{opacity:.6;transform:scale(1.04)}}
+.hero-orbit-b{animation:ambientPulse 8s ease-in-out infinite}
+@media(max-width:800px){
+ .hero-orbit-a{right:-22%;top:24%;width:210px;opacity:.45}
+ .hero-orbit-b{right:14%;top:33%;width:110px}
+ .hero-coordinate{right:6vw;bottom:22%;font-size:7px}
+ .metric:hover{transform:none}
+ .principles>div:hover{padding-left:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-orbit,.hero-coordinate,.scroll-progress{display:none!important}
+ .metric,.service-row,.approach-image img{transition:none!important}
+}
