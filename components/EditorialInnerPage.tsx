@@ -24,6 +24,16 @@ const projects = [
   { client: "On The Moon", type: "E-commerce · Consumer", title: "A launch with lift from month one.", result: "220%", detail: "ROAS in second month", href: "#", tone: "night" },
 ] as const;
 
+const wixProjects = [
+  ["01", "Bay Area Cabs", "Transportation · Conversion website", "A mobile-first booking experience for a Bay Area transportation service. We clarified airport transfers, private rides and scheduled transportation, then made the next action - request a ride - impossible to miss.", "Clear routes to a booked ride."],
+  ["02", "ULIA", "Aesthetics · Wellness · Premium web", "A calm, trust-led digital home for ULIA Aesthetics & Wellness. Treatments, technologies, testimonials and practitioner credibility were organised into an experience that feels premium without becoming distant.", "Science, care and luxury in one interface."],
+  ["03", "Comfonomics", "Engineering · MEP · B2B", "A B2B presence for a turnkey engineering firm working across mechanical, electrical and plumbing systems. The story translates technical capability into a clearer promise: better infrastructure, lower waste and more sustainable operations.", "Complex expertise, made easier to understand."],
+  ["04", "Digitally Analytical", "Brand platform · Creative & performance", "Our own digital platform: a brand system built around human behaviour, psychology, creative expression and measurable growth. DA Psyki gives the work a point of view; the site turns that point of view into an experience.", "A digital home for insight-led growth."],
+  ["05", "Build Street 2024", "Project management · B2B", "A focused project-management story built around three commercial outcomes: maximise quality, minimise cost and optimise time. Value engineering, audits, planning and monitoring become the proof behind a more profitable project.", "A sharper proposition for operational confidence."],
+  ["06", "A1Cab LLC", "Transportation · Local service", "A service-first web presence for a California cab company. The experience is written around immediate clarity: what the service is, where it operates and how a customer can get in touch without friction.", "Local transport, made easy to choose."],
+  ["07", "Indian Street Food", "Restaurant · Local discovery", "A restaurant website direction for Indian Street Food in Fremont, California. The digital experience puts appetite, menu discovery and location-led action in the same frame - helping a visitor move from craving to visit.", "A food-first path from discovery to table."],
+] as const;
+
 function PageChrome() {
   return (
     <header className="inner-header">
@@ -161,6 +171,8 @@ export default function EditorialInnerPage({ kind }: { kind: "about" | "services
               <span className="portfolio-tile-foot"><span>Start a conversation</span><ArrowUpRight size={18}/></span>
             </a>
           </div>
+          <div className="wix-projects-heading"><div className="inner-section-label">02 — Wix Studio client projects</div><Reveal><h2>Different businesses. <em>Specific moves.</em></h2></Reveal><Reveal><p>Selected work from the Digitally Analytical Wix Studio profile, rewritten as clear project stories rather than a gallery of screenshots.</p></Reveal></div>
+          <div className="wix-project-grid">{wixProjects.map(([number, name, type, copy, outcome]) => <article className="wix-project-card" key={name}><span>{number} / {type}</span><h3>{name}</h3><p>{copy}</p><strong>{outcome}</strong><a href="mailto:contact@digitallyanalytical.in?subject=Portfolio%20enquiry">Discuss a similar project <ArrowUpRight size={14}/></a></article>)}</div>
         </section>
       )}
 
