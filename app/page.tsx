@@ -493,7 +493,7 @@ export default function Home() {
       <div className="scroll-progress" aria-hidden="true" />
       <header className="header">
         <a className="wordmark" href="#top" aria-label="Digitally Analytical home">
-          digit<span className="wordmark-first-i">i</span>tally<br/><i>analytical.</i>
+          dig<span className="wordmark-first-i">i</span>tally<br/><i>analytical.</i>
         </a>
         <span className="header-note"><b/> Independent creative & growth studio · Kanpur</span>
       </header>
@@ -501,7 +501,7 @@ export default function Home() {
       {drawerVisible && (
         <div className="menu-overlay" ref={drawerRef}>
           <div className="menu-top">
-            <a className="wordmark inverse" href="#top" onClick={closeDrawer}>digit<span className="wordmark-first-i">i</span>tally<br/><i>analytical.</i></a>
+            <a className="wordmark inverse" href="#top" onClick={closeDrawer}>dig<span className="wordmark-first-i">i</span>tally<br/><i>analytical.</i></a>
             <button className="drawer-close" onClick={closeDrawer} aria-label="Close navigation"><X size={21}/> Close</button>
           </div>
           <nav className="menu-nav-scroll" aria-label="Main navigation">
@@ -832,7 +832,7 @@ export default function Home() {
           <div><small>Based in</small><span>India · Working everywhere</span></div>
         </div>
         <footer>
-          <a className="wordmark inverse" href="#top">digit<span className="wordmark-first-i">i</span>tally<br/><i>analytical.</i></a>
+          <a className="wordmark inverse" href="#top">dig<span className="wordmark-first-i">i</span>tally<br/><i>analytical.</i></a>
           <span>© {new Date().getFullYear()} Digitally Analytical</span>
           <div><a href="#services">Services</a><a href="#work">Work</a><a href="mailto:contact@digitallyanalytical.in">Contact</a></div>
           <b>Make attention perform. ↗</b>
