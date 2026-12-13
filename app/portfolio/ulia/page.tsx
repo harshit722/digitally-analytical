@@ -51,15 +51,23 @@ export default function UliaPage() {
   useEffect(() => {
     const root = pageRef.current;
     if (!root) return;
+    const onPointerMove = (event: PointerEvent) => {
+      const x = (event.clientX / window.innerWidth - .5) * 2;
+      const y = (event.clientY / window.innerHeight - .5) * 2;
+      gsap.to(".ulia-hero-orbit", { x: x * 14, y: y * 10, duration: 1.2, ease: "power3.out" });
+      gsap.to(".ulia-hero-copy", { x: x * -5, y: y * -3, duration: 1.2, ease: "power3.out" });
+    };
+    window.addEventListener("pointermove", onPointerMove);
     const context = gsap.context(() => {
       gsap.from(".ulia-reveal", { y: 42, autoAlpha: 0, duration: .85, stagger: .08, ease: "power3.out", scrollTrigger: { trigger: ".ulia-reveal", start: "top 84%", once: true } });
       gsap.to(".ulia-hero-orbit", { rotation: 360, duration: 28, repeat: -1, ease: "none" });
-      gsap.to(".ulia-hero-mark", { y: -12, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
+      gsap.to(".ulia-hero-orbit span", { scale: 1.35, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
+      gsap.utils.toArray<HTMLElement>(".ulia-motion-object").forEach((object, index) => gsap.to(object, { y: index % 2 ? -12 : 12, x: index % 3 ? 5 : -5, duration: 3.2 + index * .25, repeat: -1, yoyo: true, ease: "sine.inOut" }));
       gsap.utils.toArray<HTMLElement>(".ulia-brand-gallery-grid figure").forEach((figure, index) => gsap.from(figure, { y: 30, autoAlpha: 0, duration: .9, delay: index * .08, ease: "power3.out", scrollTrigger: { trigger: figure, start: "top 88%", once: true } }));
       gsap.utils.toArray<HTMLElement>(".ulia-services-grid>div").forEach((row, index) => gsap.from(row, { x: index % 2 ? 28 : -28, autoAlpha: 0, duration: .7, ease: "power3.out", scrollTrigger: { trigger: row, start: "top 90%", once: true } }));
       gsap.utils.toArray<HTMLElement>(".ulia-format-card").forEach((card, index) => gsap.from(card, { y: 55, rotate: index % 2 ? 1 : -1, autoAlpha: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 86%", once: true } }));
     }, root);
-    return () => context.revert();
+    return () => { window.removeEventListener("pointermove", onPointerMove); context.revert(); };
   }, []);
 
   return <main className="ulia-page" ref={pageRef}>
@@ -68,7 +76,6 @@ export default function UliaPage() {
     <section className="ulia-hero">
       <div className="ulia-hero-orbit" aria-hidden="true"><span/></div>
       <div className="ulia-hero-copy"><span className="ulia-kicker">Case study / Wellness · Aesthetics</span><h1>ULIA <em>Aesthetics & Wellness.</em></h1><p>A complete brand and digital experience for a clinic where science-backed treatments meet holistic care.</p></div>
-      <div className="ulia-hero-mark"><img src="/ulia-carousel/ulia-logo.png" alt="ULIA Aesthetics & Wellness logo" /></div>
     </section>
 
     <section className="ulia-section ulia-intro"><div className="ulia-label">01 — The brief</div><div className="ulia-two-col"><h2>Care that feels <em>considered.</em></h2><div><p>ULIA needed a premium identity and a digital system that could communicate trust, purity, transformation and care without feeling clinical or distant.</p><p>We shaped the brand around the Caregiver and the Sage: nurturing enough to feel personal, informed enough to feel credible, and refined enough to feel luxurious.</p></div></div></section>
@@ -78,7 +85,7 @@ export default function UliaPage() {
     <section className="ulia-section"><div className="ulia-label">03 — Brand direction</div><div className="ulia-brand-board"><div className="ulia-brand-copy ulia-reveal"><span>Primary mark</span><img className="ulia-logo-image" src="/ulia-carousel/ulia-logo.png" alt="ULIA Aesthetics & Wellness logo" /><p>Gold monogram with leaf and feminine profile. Spacious, calm and unmistakably premium.</p></div><div className="ulia-palette ulia-reveal"><div className="ulia-swatch gold"><b>#C7A873</b><span>Luxe Gold</span></div><div className="ulia-swatch ivory"><b>#F8F5F1</b><span>Ivory White</span></div><div className="ulia-swatch beige"><b>#E6DCCF</b><span>Muted Beige</span></div><div className="ulia-swatch olive"><b>#6F7258</b><span>Earthy Olive</span></div><div className="ulia-swatch mocha"><b>#B8A89A</b><span>Soft Mocha</span></div></div></div></section>
     <section className="ulia-section ulia-brand-gallery"><div className="ulia-label">03.1 — Physical brand world</div><div className="ulia-two-col"><h2>From screen to <em>space.</em></h2><p>The identity extends into the clinic environment: warm light, calm material choices, storefront presence and considered packaging that make the brand feel tangible.</p></div><div className="ulia-brand-gallery-grid"><figure><img src="/ulia-brand/01-clinic-interior.jpg" alt="ULIA clinic interior direction"/><figcaption>Clinic interior direction</figcaption></figure><figure><img src="/ulia-brand/02-storefront.jpg" alt="ULIA storefront direction"/><figcaption>Storefront direction</figcaption></figure><figure><img src="/ulia-brand/03-packaging.jpg" alt="ULIA packaging direction"/><figcaption>Packaging direction</figcaption></figure></div></section>
 
-    <section className="ulia-section ulia-content-section"><div className="ulia-label">04 — Content direction</div><div className="ulia-two-col"><h2>Content that turns <em>attention into trust.</em></h2><p>The supplied social work is now presented as interactive carousels, reel previews and a static creative. Additional assets can replace these without changing the layout.</p></div><UliaCarousel/><UliaCarousel slides={carouselSlidesTwo} label="02 / Carousel" title="Between light and stillness"/><div className="ulia-format-grid">{contentFormats.map((item) => <article className={`ulia-format-card ${item.tone}`} key={item.label}><div className="ulia-format-art">{item.video ? <video src={item.video} autoPlay muted loop playsInline aria-label={item.title}/> : item.image ? <img src={item.image} alt={item.title}/> : <span>{"ULIA"}</span>}<b>{item.video ? "REEL PREVIEW" : item.image ? "STATIC PREVIEW" : "PLACEHOLDER"}</b></div><div className="ulia-format-meta"><small>{item.label}</small><h3>{item.title}</h3><p>{item.text}</p>{item.caption && <p className="ulia-reel-caption">{item.caption}</p>}<a href="mailto:contact@digitallyanalytical.in?subject=ULIA%20content%20assets">Replace content later <ArrowUpRight size={14}/></a></div></article>)}</div></section>
+    <section className="ulia-section ulia-content-section"><div className="ulia-label">04 — Content direction</div><div className="ulia-two-col"><h2>Content that turns <em>attention into trust.</em></h2><p>The supplied social work is presented as interactive carousels, reel previews and a static creative, with each asset moving as part of the story.</p></div><div className="ulia-carousel-pair"><UliaCarousel/><UliaCarousel slides={carouselSlidesTwo} label="02 / Carousel" title="Between light and stillness"/></div><div className="ulia-format-grid">{contentFormats.map((item) => <article className={`ulia-format-card ${item.tone} ulia-motion-object`} key={item.label}><div className="ulia-format-art">{item.video ? <video src={item.video} autoPlay muted loop playsInline aria-label={item.title}/> : item.image ? <img src={item.image} alt={item.title}/> : <span>{"ULIA"}</span>}<b>{item.video ? "REEL PREVIEW" : "STATIC PREVIEW"}</b></div><div className="ulia-format-meta"><small>{item.label}</small><h3>{item.title}</h3><p>{item.text}</p>{item.caption && <p className="ulia-reel-caption">{item.caption}</p>}</div></article>)}</div></section>
 
     <section className="ulia-section ulia-services"><div className="ulia-label">05 — Scope of work</div><h2>One brand, <em>many touchpoints.</em></h2><div className="ulia-services-grid">{services.map((service, index) => <div key={service}><span>0{index + 1}</span><strong>{service}</strong><ArrowUpRight size={16}/></div>)}</div></section>
 
