@@ -22,6 +22,7 @@ const projects = [
   { client: "Sheetal Infrastructure", type: "Performance · Real estate", title: "Finding high-intent buyers for premium commercial spaces.", result: "100%", detail: "Decrease in CPL", href: "/portfolio/sheetal-infrastructure", tone: "magenta" },
   { client: "CollegeChalo", type: "Automation · Education", title: "Turning education intent into admissions at scale.", result: "200K+", detail: "Leads in database", href: "/portfolio/collegechalo", tone: "education" },
   { client: "On The Moon", type: "E-commerce · Consumer", title: "A launch with lift from month one.", result: "220%", detail: "ROAS in second month", href: "#", tone: "night" },
+  { client: "ULIA", type: "Brand system · Wellness", title: "Science, care and luxury in one interface.", result: "360°", detail: "Brand experience", href: "/portfolio/ulia", tone: "ulia" },
 ] as const;
 
 function PageChrome() {
