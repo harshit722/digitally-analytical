@@ -25,13 +25,10 @@ const projects = [
 ] as const;
 
 const wixProjects = [
-  ["01", "Bay Area Cabs", "Transportation · Conversion website", "A mobile-first booking experience for a Bay Area transportation service. We clarified airport transfers, private rides and scheduled transportation, then made the next action - request a ride - impossible to miss.", "Clear routes to a booked ride."],
-  ["02", "ULIA", "Aesthetics · Wellness · Premium web", "A calm, trust-led digital home for ULIA Aesthetics & Wellness. Treatments, technologies, testimonials and practitioner credibility were organised into an experience that feels premium without becoming distant.", "Science, care and luxury in one interface."],
-  ["03", "Comfonomics", "Engineering · MEP · B2B", "A B2B presence for a turnkey engineering firm working across mechanical, electrical and plumbing systems. The story translates technical capability into a clearer promise: better infrastructure, lower waste and more sustainable operations.", "Complex expertise, made easier to understand."],
-  ["04", "Digitally Analytical", "Brand platform · Creative & performance", "Our own digital platform: a brand system built around human behaviour, psychology, creative expression and measurable growth. DA Psyki gives the work a point of view; the site turns that point of view into an experience.", "A digital home for insight-led growth."],
-  ["05", "Build Street 2024", "Project management · B2B", "A focused project-management story built around three commercial outcomes: maximise quality, minimise cost and optimise time. Value engineering, audits, planning and monitoring become the proof behind a more profitable project.", "A sharper proposition for operational confidence."],
-  ["06", "A1Cab LLC", "Transportation · Local service", "A service-first web presence for a California cab company. The experience is written around immediate clarity: what the service is, where it operates and how a customer can get in touch without friction.", "Local transport, made easy to choose."],
-  ["07", "Indian Street Food", "Restaurant · Local discovery", "A restaurant website direction for Indian Street Food in Fremont, California. The digital experience puts appetite, menu discovery and location-led action in the same frame - helping a visitor move from craving to visit.", "A food-first path from discovery to table."],
+  { number: "01", name: "Bay Area Cabs", type: "Transportation · Conversion website", copy: "A mobile-first booking experience for a Bay Area transportation service. We clarified airport transfers, private rides and scheduled transportation, then made the next action — request a ride — impossible to miss.", outcome: "Clear routes to a booked ride.", href: "https://www.bayareacab.com/", snapshot: "https://www.wix.com/site-thumbnail/d6fd03a8-0eba-4f99-8e46-5ae1248c8273?h=379&w=675", tone: "sand" },
+  { number: "02", name: "Comfonomics", type: "Engineering · MEP · B2B", copy: "A B2B presence for a turnkey engineering firm working across mechanical, electrical and plumbing systems. The story translates technical capability into a clearer promise: better infrastructure, lower waste and more sustainable operations.", outcome: "Complex expertise, made easier to understand.", href: "https://www.comfonomics.com/", snapshot: "https://www.wix.com/site-thumbnail/320fcd3f-ceac-4e64-bc3d-8139ca1c0b29?h=379&w=675", tone: "blue" },
+  { number: "03", name: "A1Cab LLC", type: "Transportation · Local service", copy: "A service-first web presence for a California cab company. The experience is written around immediate clarity: what the service is, where it operates and how a customer can get in touch without friction.", outcome: "Local transport, made easy to choose.", href: "https://www.wix.com/studio/community/partners/digitally-analytical", snapshot: "https://www.wix.com/site-thumbnail/f0577fb4-a179-4c3f-b1cf-6cd5bcd73df9?h=379&w=675", tone: "night" },
+  { number: "04", name: "Indian Street Food", type: "Restaurant · Local discovery", copy: "A restaurant website direction for Indian Street Food in Fremont, California. The digital experience puts appetite, menu discovery and location-led action in the same frame — helping a visitor move from craving to visit.", outcome: "A food-first path from discovery to table.", href: "https://streetfoodpunjab.com/", snapshot: "https://www.wix.com/site-thumbnail/06c8f51a-9740-4128-8b81-3e060129cb3d?h=379&w=675", tone: "magenta" },
 ] as const;
 
 function PageChrome() {
@@ -68,6 +65,16 @@ export default function EditorialInnerPage({ kind }: { kind: "about" | "services
           duration: 0.8,
           ease: "power3.out",
           scrollTrigger: { trigger: block, start: "top 84%", once: true },
+        });
+      });
+      gsap.utils.toArray<HTMLElement>(".wix-project-tile").forEach((tile, index) => {
+        gsap.from(tile, {
+          y: 48,
+          rotate: index % 2 ? 1.2 : -1.2,
+          autoAlpha: 0,
+          duration: 0.85,
+          ease: "power3.out",
+          scrollTrigger: { trigger: tile, start: "top 88%", once: true },
         });
       });
       gsap.utils.toArray<HTMLElement>(".inner-number").forEach((number) => {
@@ -172,7 +179,7 @@ export default function EditorialInnerPage({ kind }: { kind: "about" | "services
             </a>
           </div>
           <div className="wix-projects-heading"><div className="inner-section-label">02 — Wix Studio client projects</div><Reveal><h2>Different businesses. <em>Specific moves.</em></h2></Reveal><Reveal><p>Selected work from the Digitally Analytical Wix Studio profile, rewritten as clear project stories rather than a gallery of screenshots.</p></Reveal></div>
-          <div className="wix-project-grid">{wixProjects.map(([number, name, type, copy, outcome]) => <article className="wix-project-card" key={name}><span>{number} / {type}</span><h3>{name}</h3><p>{copy}</p><strong>{outcome}</strong><a href="mailto:contact@digitallyanalytical.in?subject=Portfolio%20enquiry">Discuss a similar project <ArrowUpRight size={14}/></a></article>)}</div>
+          <div className="wix-project-grid">{wixProjects.map((project) => <a className={`wix-project-tile wix-project-tile-${project.tone}`} href={project.href} target="_blank" rel="noreferrer" key={project.name}><span className="wix-project-tile-image"><img src={project.snapshot} alt={`${project.name} website preview`} /><span/></span><span className="wix-project-tile-meta">{project.number} / {project.type}</span><span className="wix-project-tile-copy"><strong>{project.name}</strong><em>{project.outcome}</em><p>{project.copy}</p></span><span className="wix-project-tile-foot"><span>View project</span><ArrowUpRight size={18}/></span></a>)}</div>
         </section>
       )}
 
