@@ -17,11 +17,9 @@ const services = [
 ] as const;
 
 const projects = [
-  { client: "BuildStreet", type: "Brand system · B2B", title: "Building crewmates. Making systems succeed.", result: "361%", detail: "Increase in unique visitors", href: "/portfolio/buildstreet", tone: "blue" },
-  { client: "Karvaan Travels", type: "Lead generation · Travel", title: "Turning travel intent into conversations.", result: "1100%", detail: "ROAS since 2021", href: "/portfolio/karvaan", tone: "sand" },
-  { client: "Sheetal Infrastructure", type: "Performance · Real estate", title: "Finding high-intent buyers for premium commercial spaces.", result: "100%", detail: "Decrease in CPL", href: "/portfolio/sheetal-infrastructure", tone: "magenta" },
-  { client: "CollegeChalo", type: "Automation · Education", title: "Turning education intent into admissions at scale.", result: "200K+", detail: "Leads in database", href: "/portfolio/collegechalo", tone: "education" },
-  { client: "On The Moon", type: "E-commerce · Consumer", title: "A launch with lift from month one.", result: "220%", detail: "ROAS in second month", href: "#", tone: "night" },
+  { client: "BuildStreet", type: "Social media · B2B", title: "Social media that made expertise impossible to ignore.", result: "361%", detail: "Increase in unique visitors" },
+  { client: "Karvaan Travels", type: "Lead generation · Travel", title: "Turning travel intent into conversations.", result: "1100%", detail: "ROAS since 2021" },
+  { client: "On The Moon", type: "E-commerce · Consumer", title: "A launch with lift from month one.", result: "220%", detail: "ROAS in second month" },
   { client: "ULIA", type: "Brand system · Wellness", title: "Science, care and luxury in one interface.", result: "360°", detail: "Brand experience", href: "/portfolio/ulia", tone: "ulia" },
 ] as const;
 
@@ -143,31 +141,9 @@ export default function EditorialInnerPage({ kind }: { kind: "about" | "services
       )}
 
       {kind === "portfolio" && (
-        <section className="inner-section portfolio-board-section">
-          <div className="inner-section-label">01 — Select a world to enter</div>
-          <Reveal><h2>Portfolio as an <em>experience.</em></h2></Reveal>
-          <Reveal><p className="portfolio-board-intro">Choose a project and move through the thinking, identity and outcomes behind it. Every tile is a doorway, not just a thumbnail.</p></Reveal>
-          <div className="portfolio-board">
-            {projects.map((project, index) => (
-              <a className={`portfolio-tile portfolio-tile-${project.tone}`} href={project.href} key={project.client}>
-                <span className="portfolio-tile-index">0{index + 1} / {project.type}</span>
-                <span className="portfolio-tile-object" aria-hidden="true"><span/></span>
-                <span className="portfolio-tile-copy"><strong>{project.client}</strong><em>{project.title}</em></span>
-                <span className="portfolio-tile-foot"><span>Enter case study</span><ArrowUpRight size={18}/></span>
-              </a>
-            ))}
-            <a className="portfolio-tile portfolio-tile-website" href="/portfolio/website-development">
-              <span className="portfolio-tile-index">06 / Websites · Wix Studio</span>
-              <span className="portfolio-tile-object" aria-hidden="true"><span/></span>
-              <span className="portfolio-tile-copy"><strong>Website Development</strong><em>Four digital worlds. One considered experience.</em></span>
-              <span className="portfolio-tile-foot"><span>Explore websites</span><ArrowUpRight size={18}/></span>
-            </a>
-            <a className="portfolio-tile portfolio-tile-outline portfolio-tile-contact" href="mailto:contact@digitallyanalytical.in?subject=Portfolio%20enquiry">
-              <span className="portfolio-tile-index">04 / More stories</span>
-              <span className="portfolio-tile-copy"><strong>What are we building next?</strong><em>Bring us a complex problem.</em></span>
-              <span className="portfolio-tile-foot"><span>Start a conversation</span><ArrowUpRight size={18}/></span>
-            </a>
-          </div>
+        <section className="inner-section inner-portfolio-list">
+          <div className="inner-section-label">01 — Selected work</div>
+          {projects.map((project, index) => <article className="inner-project" key={project.client}><div><small>0{index + 1} / {project.type}</small><h2>{project.title}</h2><a href="mailto:contact@digitallyanalytical.in?subject=Portfolio%20enquiry">Discuss a similar challenge <ArrowUpRight size={16}/></a></div><div className="inner-project-result"><strong className="inner-number" data-value={project.result.replace("%", "")} data-suffix="%">0%</strong><span>{project.detail}</span><b>{project.client}</b></div></article>)}
         </section>
       )}
 
