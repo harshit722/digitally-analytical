@@ -24,13 +24,6 @@ const projects = [
   { client: "On The Moon", type: "E-commerce · Consumer", title: "A launch with lift from month one.", result: "220%", detail: "ROAS in second month", href: "#", tone: "night" },
 ] as const;
 
-const wixProjects = [
-  { number: "01", name: "Bay Area Cabs", type: "Transportation · Conversion website", copy: "A mobile-first booking experience for a Bay Area transportation service. We clarified airport transfers, private rides and scheduled transportation, then made the next action — request a ride — impossible to miss.", outcome: "Clear routes to a booked ride.", href: "https://www.bayareacab.com/", snapshot: "https://www.wix.com/site-thumbnail/d6fd03a8-0eba-4f99-8e46-5ae1248c8273?h=379&w=675", tone: "sand" },
-  { number: "02", name: "Comfonomics", type: "Engineering · MEP · B2B", copy: "A B2B presence for a turnkey engineering firm working across mechanical, electrical and plumbing systems. The story translates technical capability into a clearer promise: better infrastructure, lower waste and more sustainable operations.", outcome: "Complex expertise, made easier to understand.", href: "https://www.comfonomics.com/", snapshot: "https://www.wix.com/site-thumbnail/320fcd3f-ceac-4e64-bc3d-8139ca1c0b29?h=379&w=675", tone: "blue" },
-  { number: "03", name: "A1Cab LLC", type: "Transportation · Local service", copy: "A service-first web presence for a California cab company. The experience is written around immediate clarity: what the service is, where it operates and how a customer can get in touch without friction.", outcome: "Local transport, made easy to choose.", href: "https://www.wix.com/studio/community/partners/digitally-analytical", snapshot: "https://www.wix.com/site-thumbnail/f0577fb4-a179-4c3f-b1cf-6cd5bcd73df9?h=379&w=675", tone: "night" },
-  { number: "04", name: "Indian Street Food", type: "Restaurant · Local discovery", copy: "A restaurant website direction for Indian Street Food in Fremont, California. The digital experience puts appetite, menu discovery and location-led action in the same frame — helping a visitor move from craving to visit.", outcome: "A food-first path from discovery to table.", href: "https://streetfoodpunjab.com/", snapshot: "https://www.wix.com/site-thumbnail/06c8f51a-9740-4128-8b81-3e060129cb3d?h=379&w=675", tone: "magenta" },
-] as const;
-
 function PageChrome() {
   return (
     <header className="inner-header">
@@ -65,16 +58,6 @@ export default function EditorialInnerPage({ kind }: { kind: "about" | "services
           duration: 0.8,
           ease: "power3.out",
           scrollTrigger: { trigger: block, start: "top 84%", once: true },
-        });
-      });
-      gsap.utils.toArray<HTMLElement>(".wix-project-tile").forEach((tile, index) => {
-        gsap.from(tile, {
-          y: 48,
-          rotate: index % 2 ? 1.2 : -1.2,
-          autoAlpha: 0,
-          duration: 0.85,
-          ease: "power3.out",
-          scrollTrigger: { trigger: tile, start: "top 88%", once: true },
         });
       });
       gsap.utils.toArray<HTMLElement>(".inner-number").forEach((number) => {
@@ -172,14 +155,18 @@ export default function EditorialInnerPage({ kind }: { kind: "about" | "services
                 <span className="portfolio-tile-foot"><span>Enter case study</span><ArrowUpRight size={18}/></span>
               </a>
             ))}
+            <a className="portfolio-tile portfolio-tile-website" href="/portfolio/website-development">
+              <span className="portfolio-tile-index">06 / Websites · Wix Studio</span>
+              <span className="portfolio-tile-object" aria-hidden="true"><span/></span>
+              <span className="portfolio-tile-copy"><strong>Website Development</strong><em>Four digital worlds. One considered experience.</em></span>
+              <span className="portfolio-tile-foot"><span>Explore websites</span><ArrowUpRight size={18}/></span>
+            </a>
             <a className="portfolio-tile portfolio-tile-outline portfolio-tile-contact" href="mailto:contact@digitallyanalytical.in?subject=Portfolio%20enquiry">
               <span className="portfolio-tile-index">04 / More stories</span>
               <span className="portfolio-tile-copy"><strong>What are we building next?</strong><em>Bring us a complex problem.</em></span>
               <span className="portfolio-tile-foot"><span>Start a conversation</span><ArrowUpRight size={18}/></span>
             </a>
           </div>
-          <div className="wix-projects-heading"><div className="inner-section-label">02 — Wix Studio client projects</div><Reveal><h2>Different businesses. <em>Specific moves.</em></h2></Reveal><Reveal><p>Selected work from the Digitally Analytical Wix Studio profile, rewritten as clear project stories rather than a gallery of screenshots.</p></Reveal></div>
-          <div className="wix-project-grid">{wixProjects.map((project) => <a className={`wix-project-tile wix-project-tile-${project.tone}`} href={project.href} target="_blank" rel="noreferrer" key={project.name}><span className="wix-project-tile-image"><img src={project.snapshot} alt={`${project.name} website preview`} /><span/></span><span className="wix-project-tile-meta">{project.number} / {project.type}</span><span className="wix-project-tile-copy"><strong>{project.name}</strong><em>{project.outcome}</em><p>{project.copy}</p></span><span className="wix-project-tile-foot"><span>View project</span><ArrowUpRight size={18}/></span></a>)}</div>
         </section>
       )}
 
