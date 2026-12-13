@@ -18,7 +18,7 @@ const services = [
 
 const projects = [
   { client: "BuildStreet", type: "Brand system · B2B", title: "Building crewmates. Making systems succeed.", result: "361%", detail: "Increase in unique visitors", href: "/portfolio/buildstreet", tone: "blue" },
-  { client: "Karvaan Travels", type: "Lead generation · Travel", title: "Turning travel intent into conversations.", result: "1100%", detail: "ROAS since 2021", href: "#", tone: "sand" },
+  { client: "Karvaan Travels", type: "Lead generation · Travel", title: "Turning travel intent into conversations.", result: "1100%", detail: "ROAS since 2021", href: "/portfolio/karvaan", tone: "sand" },
   { client: "On The Moon", type: "E-commerce · Consumer", title: "A launch with lift from month one.", result: "220%", detail: "ROAS in second month", href: "#", tone: "night" },
 ] as const;
 
