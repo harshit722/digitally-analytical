@@ -70,7 +70,7 @@ export default function BuildStreetPage() {
         <Reveal><h2>Structure with <em>intelligence inside.</em></h2></Reveal>
         <div className="bs-logo-grid">
           <Reveal><img src="/buildstreet/logo-construction.png" alt="BuildStreet logo construction sketch" /></Reveal>
-          <Reveal className="bs-logo-copy"><p>The B form references built environments, structural integrity and engineered systems.</p><p>The internal cuts introduce airflow, movement and intelligence within the structure. The identity is rigid enough to feel dependable, but open enough to move.</p><a href="/buildstreet/brand-guide.pdf" target="_blank" rel="noreferrer">View full brand guide <Download size={15}/></a></Reveal>
+          <Reveal className="bs-logo-copy"><p>The B form references built environments, structural integrity and engineered systems.</p><p>The internal cuts introduce airflow, movement and intelligence within the structure. The identity is rigid enough to feel dependable, but open enough to move.</p><a href="mailto:contact@digitallyanalytical.in?subject=Request%20BuildStreet%20brand%20guide">Request full brand guide <Download size={15}/></a></Reveal>
         </div>
       </section>
 
