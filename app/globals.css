@@ -94,7 +94,7 @@
 .portfolio-tile-object span{inset:42%;background:currentColor;border:0}
 .portfolio-tile:hover .portfolio-tile-object{transform:translate(28px,-24px) rotate(35deg) scale(1.15)}
 .portfolio-tile-blue{background:#395e8a;color:white}.portfolio-tile-blue .portfolio-tile-object{color:#b9d4ea;opacity:.55}
-.portfolio-tile-sand{background:#d8c8ae;color:#181817}.portfolio-tile-sand .portfolio-tile-object{width:150px;height:150px;top:22%;right:12%}
+.portfolio-tile-sand{background:#d8c8ae;color:#181817}.portfolio-tile-sand .portfolio-tile-object{width:150px;height:150px;top:22%;right:12%}.portfolio-tile-mysore{background:#e8dfce;color:#201e1a}.portfolio-tile-mysore .portfolio-tile-object{color:#94172b;width:245px;height:245px;opacity:.7;border-style:dotted}.portfolio-tile-mysore .portfolio-tile-object:before,.portfolio-tile-mysore .portfolio-tile-object:after{border-style:dotted}.portfolio-tile-mysore .portfolio-tile-object span{background:#94172b}
 .portfolio-tile-night{background:#181817;color:#f6f4ed}.portfolio-tile-night .portfolio-tile-object{color:#8c8c82}
 .portfolio-tile-outline{background:transparent;color:var(--ink)}
 .portfolio-tile-contact{min-height:250px;background:#f7f6f2}
@@ -128,7 +128,7 @@
 .headline-mask>span>span{display:block;will-change:transform}
 
 
-/* Motion intensity: 90/100 ∫w^~)ﬁt preserve the editorial system, amplify movement */
+/* Motion intensity: 90/100 ¬∫w^~)√ût preserve the editorial system, amplify movement */
 .scroll-progress{position:fixed;z-index:100;top:0;left:0;right:0;height:2px;background:var(--lime);transform-origin:0 50%;box-shadow:0 0 16px #d4ff3380;pointer-events:none}
 .hero{isolation:isolate}
 .hero-photo{transform-origin:center center;will-change:transform;filter:saturate(.78) contrast(1.06)}
@@ -627,7 +627,7 @@ footer{padding-bottom:80px}
 .hero-status-pill{top:92px!important;left:5.6vw!important;right:auto!important;z-index:8}
 .hero-visual-coordinate,.hero-visual-index{color:#fff!important}
 .floating-menu{top:18px!important;right:5.6vw!important;bottom:auto!important;left:auto!important;transform:none!important;width:auto!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;box-shadow:none!important;z-index:70}
-.floating-menu:before{content:"È›y¯ßy“";color:#fff;font-size:24px;line-height:0;vertical-align:-2px;margin-right:10px}
+.floating-menu:before{content:"√©√ùy√∏¬ßy√í";color:#fff;font-size:24px;line-height:0;vertical-align:-2px;margin-right:10px}
 .floating-menu svg{display:none}
 @media(max-width:800px){
  .hero-copy{left:6vw;right:6vw;bottom:7vh}
