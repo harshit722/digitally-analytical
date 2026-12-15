@@ -21,6 +21,7 @@ const projects = [
   { client: "Karvaan Travels", type: "Lead generation · Travel", title: "Turning travel intent into conversations.", result: "1100%", detail: "ROAS since 2021", href: "/portfolio/karvaan", tone: "sand" },
   { client: "Sheetal Infrastructure", type: "Performance · Real estate", title: "Finding high-intent buyers for premium commercial spaces.", result: "100%", detail: "Decrease in CPL", href: "/portfolio/sheetal-infrastructure", tone: "magenta" },
   { client: "CollegeChalo", type: "Automation · Education", title: "Turning education intent into admissions at scale.", result: "200K+", detail: "Leads in database", href: "/portfolio/collegechalo", tone: "education" },
+  { client: "Mysore Cafe", type: "Brand building · Food & beverage", title: "Building a Karnataka-inspired food brand from the first idea to the first seven months.", result: "7 months", detail: "Brand launch journey", href: "/portfolio/mysore-cafe", tone: "mysore" },
   { client: "On The Moon", type: "E-commerce · Consumer", title: "A launch with lift from month one.", result: "220%", detail: "ROAS in second month", href: "#", tone: "night" },
   { client: "ULIA", type: "Brand system · Wellness", title: "Science, care and luxury in one interface.", result: "360°", detail: "Brand experience", href: "/portfolio/ulia", tone: "ulia" },
 ] as const;
