@@ -23,6 +23,7 @@ const projects = [
   { client: "CollegeChalo", type: "Automation · Education", title: "Turning education intent into admissions at scale.", result: "200K+", detail: "Leads in database", href: "/portfolio/collegechalo", tone: "education" },
   { client: "On The Moon", type: "E-commerce · Consumer", title: "A launch with lift from month one.", result: "220%", detail: "ROAS in second month", href: "#", tone: "night" },
   { client: "ULIA", type: "Brand system · Wellness", title: "Science, care and luxury in one interface.", result: "360°", detail: "Brand experience", href: "/portfolio/ulia", tone: "ulia" },
+  { client: "Mysore Cafe", type: "Branding · Food & hospitality", title: "A Karnataka food story, built into a modern brand.", result: "7 months", detail: "Brand launch journey", href: "/portfolio/mysore-cafe", tone: "mysore" },
 ] as const;
 
 function PageChrome() {
